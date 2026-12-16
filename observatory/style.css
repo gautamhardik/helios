@@ -539,3 +539,12 @@ body.no-webgl #scene{display:none}
 .bb.wide{grid-template-columns:230px minmax(0,1fr) 80px}
 .model-bars{max-width:860px}
 @media (max-width:820px){.bb.wide{grid-template-columns:minmax(0,1fr) 70px;gap:4px 10px}.bb.wide b{grid-column:1/-1}}
+/* no visible page scrollbar: the progress line under the header and the chapter rail show position */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+/* inner scroll areas (tables, commands): thin and quiet */
+main *{scrollbar-width:thin;scrollbar-color:rgba(236,230,218,.18) transparent}
+main *::-webkit-scrollbar{width:6px;height:6px}
+main *::-webkit-scrollbar-track{background:transparent}
+main *::-webkit-scrollbar-thumb{background:rgba(236,230,218,.18);border-radius:3px}
+main *::-webkit-scrollbar-thumb:hover{background:rgba(236,230,218,.32)}
