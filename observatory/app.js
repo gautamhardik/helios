@@ -560,15 +560,32 @@
       document.body.classList.remove('loading');
       setTimeout(function () { armReveals(); onScroll(); replay.redraw(); if (!reduce) Scene.burst(); }, 250);
     }
-    // animation frames pause in a background tab, so a timer guarantees the page opens
-    setTimeout(open, dur + 1200);
+    /* entry screen: the counter finishes, then the visitor enters with or without sound.
+       That click is what lets the browser play the music. ?still=1 skips it for layout checks. */
+    const loader = $('#loader'), enterBtn = $('#enter'), quietBtn = $('#enter-quiet');
+    let shown = false;
+    function ready() {
+      if (shown) return; shown = true;
+      n.textContent = total.toLocaleString('en-US'); line.style.transform = 'scaleX(1)';
+      if (still || !enterBtn) return open();
+      // a build without the music track has no sound to offer: one plain Enter button (sound.js loads after this file)
+      if (!window.HeliosSound) { enterBtn.firstChild.textContent = 'Enter '; quietBtn.hidden = true; }
+      loader.classList.add('ready'); enterBtn.focus({ preventScroll: true });
+    }
+    function enter(sound) {
+      if (window.HeliosSound && HeliosSound.enter) HeliosSound.enter(sound);
+      open();
+    }
+    if (enterBtn) { enterBtn.addEventListener('click', function () { enter(true); }); quietBtn.addEventListener('click', function () { enter(false); }); }
+    // animation frames pause in a background tab, so a timer guarantees the buttons appear
+    setTimeout(ready, dur + 1200);
     (function step(now) {
       if (opened) return;
       const k = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
       n.textContent = Math.round(total * e).toLocaleString('en-US'); line.style.transform = 'scaleX(' + e + ')';
       if (k < 1) return requestAnimationFrame(step);
-      const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-      Promise.race([ready, new Promise(function (r) { setTimeout(r, 800); })]).then(open);
+      const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 800); })]).then(ready);
     })(t0);
   })();
 })();
