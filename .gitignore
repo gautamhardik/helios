@@ -13,4 +13,4 @@ __pycache__/
 .vercel
 
 # licensed track: embedded in Helios-Observatory.html; not redistributed on its own (Pixabay Content License)
-observatory/assets/liminal-rest.mp3
+observatory/assets/liminal-rest*.mp3

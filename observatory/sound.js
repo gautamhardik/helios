@@ -7,10 +7,10 @@
   var SRC = window.HELIOS_MUSIC || 'assets/liminal-rest.mp3';
   if (!btn) return;
   /* chapter targets: loudness and how open the sound is (low-pass cutoff in Hz) */
-  var SCENE = { top: [1, 18000], wind: [0.85, 9000], detectors: [0.75, 5200], storm: [0.95, 16000],
-    evidence: [0.42, 1500], explorer: [0.36, 1100], lab: [0.36, 1100], limits: [0.8, 11000], foot: [0.7, 8000] };
+  var SCENE = { top: [1, 18000], wind: [0.9, 10000], detectors: [0.85, 6000], storm: [1, 16000],
+    evidence: [0.65, 2600], explorer: [0.6, 2200], lab: [0.6, 2200], limits: [0.85, 11000], foot: [0.8, 8000] };
   var ids = Object.keys(SCENE), ctx = null, out, filt, buffer = null, on = false, loading = false, nextAt = 0, timer = null, swell = 0;
-  var MAX = 0.55, FADE = 4;
+  var MAX = 0.95, FADE = 4;
 
   function sections() { return ids.map(function (id) { return document.getElementById(id); }).filter(Boolean); }
   function target() {

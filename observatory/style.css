@@ -550,7 +550,9 @@ main *::-webkit-scrollbar-thumb{background:rgba(236,230,218,.18);border-radius:3
 main *::-webkit-scrollbar-thumb:hover{background:rgba(236,230,218,.32)}
 .sound{display:flex;align-items:center;justify-content:center;gap:3px;width:40px;height:40px;flex:none;margin-right:-18px;border:1px solid var(--line2);border-radius:50%;background:none;cursor:pointer;transition:border-color .35s,background .35s}
 .sound:hover{border-color:var(--ink)}
-.sound i{display:block;width:2px;height:4px;border-radius:1px;background:var(--dim);transition:height .4s var(--ease),background .4s}
+.sound i{display:block;width:2px;height:4px;border-radius:1px;background:var(--ink);opacity:.75;transition:height .4s var(--ease),background .4s}
+.sound i:nth-child(1){height:6px}.sound i:nth-child(2){height:12px}.sound i:nth-child(3){height:9px}.sound i:nth-child(4){height:5px}
+.sound[aria-pressed="true"] i{opacity:1}
 .sound[aria-pressed="true"] i{background:var(--ember);animation:eq 1.6s ease-in-out infinite}
 .sound[aria-pressed="true"] i:nth-child(2){animation-delay:-.4s}.sound[aria-pressed="true"] i:nth-child(3){animation-delay:-.9s}.sound[aria-pressed="true"] i:nth-child(4){animation-delay:-1.3s}
 .sound.wait i{animation:eq .8s ease-in-out infinite;background:var(--mute)}
