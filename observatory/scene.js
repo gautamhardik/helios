@@ -110,7 +110,8 @@ void main(){
   gl_FragColor=vec4(c*uGain,1.);
 }`,
     }));
-    scene.add(sun);
+    /* the visitor can turn the Sun and Earth with the mouse; each spins inside its own holder */
+    const sunHold = new T.Group(); scene.add(sunHold); sunHold.add(sun);
 
     const coronaU = { uTime: { value: 0 }, uGain: { value: 1 } };
     const corona = new T.Mesh(new T.PlaneGeometry(11, 11), new T.ShaderMaterial({
@@ -220,7 +221,7 @@ void main(){
 }`,
     }));
     earth.rotation.z = 0.41;
-    earthGroup.add(earth);
+    const earthHold = new T.Group(); earthGroup.add(earthHold); earthHold.add(earth);
     earthGroup.add(new T.Mesh(new T.SphereGeometry(RE * 1.16, 48, 48), new T.ShaderMaterial({
       vertexShader: `varying vec3 vN;varying vec3 vW;void main(){vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
       fragmentShader: `varying vec3 vN;varying vec3 vW;void main(){vec3 V=normalize(cameraPosition-vW);float f=pow(clamp(1.-abs(dot(normalize(vN),V)),0.,1.),3.2);float day=smoothstep(-.4,.5,dot(normalize(vN),normalize(-vW)));gl_FragColor=vec4(vec3(.38,.55,.8)*f*(.25+.75*day),f);}`,
@@ -290,8 +291,70 @@ void main(){
     }
     window.addEventListener('resize', resize); resize();
     window.addEventListener('pointermove', function (e) {
-      S.pointer.set(e.clientX / window.innerWidth * 2 - 1, e.clientY / window.innerHeight * 2 - 1);
+      if (!grab) S.pointer.set(e.clientX / window.innerWidth * 2 - 1, e.clientY / window.innerHeight * 2 - 1);
     }, { passive: true });
+
+    /* ---------- drag to turn the Sun or Earth (left mouse button) ---------- */
+    const BODIES = [{ hold: sunHold, at: new T.Vector3(0, 0, 0), r: 1 }, { hold: earthHold, at: EARTH, r: RE }];
+    BODIES.forEach(function (b) { b.vx = 0; b.vy = 0; });
+    S.bodies = BODIES;
+    const ray = new T.Raycaster(), ndc = new T.Vector2(), camUp = new T.Vector3(), camRight = new T.Vector3(), qx = new T.Quaternion(), qy = new T.Quaternion();
+    let grab = null, moved = 0, hoverBody = null, lastX = 0, lastY = 0, lastT = 0;
+    const SKIP = 'a,button,input,select,textarea,label,summary,canvas,svg,[role=slider],.plot,.scrub,.nav,.seg';
+    function covered(el) {
+      // a solid or frosted panel sits over the scene at this point
+      for (; el && el !== document.body; el = el.parentElement) {
+        const cs = getComputedStyle(el), m = /rgba?\(([^)]+)\)/.exec(cs.backgroundColor);
+        const parts = m ? m[1].split(',') : null, alpha = parts ? (parts[3] === undefined ? 1 : +parts[3]) : 0;
+        if (alpha > 0.35 || (cs.backdropFilter && cs.backdropFilter !== 'none')) return true;
+      }
+      return false;
+    }
+    function pick(e) {
+      if (S.veil > 0.5 || !e.target || (e.target.closest && e.target.closest(SKIP)) || covered(e.target)) return null;
+      ndc.set(e.clientX / window.innerWidth * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      let best = null, bestD = Infinity;
+      BODIES.forEach(function (b) {
+        const d = ray.ray.origin.distanceTo(b.at);
+        if (ray.ray.distanceToPoint(b.at) < b.r * 1.15 && d < bestD) { best = b; bestD = d; }
+      });
+      return best;
+    }
+    function turn(b, dx, dy) {
+      camUp.set(0, 1, 0).applyQuaternion(camera.quaternion); camRight.set(1, 0, 0).applyQuaternion(camera.quaternion);
+      qx.setFromAxisAngle(camUp, dx); qy.setFromAxisAngle(camRight, dy);
+      b.hold.quaternion.premultiply(qx).premultiply(qy);
+    }
+    window.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || e.pointerType === 'touch') return;
+      const b = pick(e); if (!b) return;
+      grab = b; moved = 0; b.vx = b.vy = 0; lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+      document.documentElement.classList.add('turning');
+      e.preventDefault();
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (grab) {
+        const dx = e.clientX - lastX, dy = e.clientY - lastY, now = performance.now(), k = 0.006;
+        moved += Math.abs(dx) + Math.abs(dy);
+        turn(grab, dx * k, dy * k);
+        const dt = Math.max(now - lastT, 8) / 1000;
+        grab.vx = dx * k / dt; grab.vy = dy * k / dt;
+        lastX = e.clientX; lastY = e.clientY; lastT = now;
+        return;
+      }
+      if (e.pointerType === 'touch') return;
+      const b = pick(e);
+      if (b !== hoverBody) { hoverBody = b; document.documentElement.classList.toggle('over-body', !!b); }
+    }, { passive: true });
+    function release() {
+      if (!grab) return;
+      if (reduce || performance.now() - lastT > 80) grab.vx = grab.vy = 0;
+      // a drag is not a click: keep it from firing the Sun's gust
+      if (moved > 4) window.addEventListener('click', function (ev) { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true });
+      grab = null; document.documentElement.classList.remove('turning');
+    }
+    window.addEventListener('pointerup', release); window.addEventListener('pointercancel', release); window.addEventListener('blur', release);
 
     let last = performance.now();
     function frame(now) {
@@ -329,6 +392,12 @@ void main(){
       windU.uPhase.value = S.phase; windU.uDens.value = w.dens; windU.uSouth.value = w.south;
 
       earth.rotation.y += dt * 0.05;
+      BODIES.forEach(function (b) {
+        if (b === grab || (!b.vx && !b.vy)) return;
+        turn(b, b.vx * dt, b.vy * dt);
+        const f = Math.exp(-dt * 2.2); b.vx *= f; b.vy *= f;
+        if (Math.abs(b.vx) + Math.abs(b.vy) < 0.002) b.vx = b.vy = 0;
+      });
       earthU.uTime.value = S.t; auroraU.uTime.value = S.t;
       auroraU.uStorm.value = Math.min(1, 0.06 + w.storm * 1.5);
       const lat = (70 - 20 * Math.min(1, w.storm)) * Math.PI / 180;
@@ -354,6 +423,7 @@ void main(){
     burst: function (from) { S.burst = from == null ? 0.9 : from; if (from == null) S.flash = 1; },
     setVeil: function (v) { S.veil = v; },
     setWeather: function (w) { Object.assign(S.weather, w); },
+    turned: function () { return (S.bodies || []).map(function (b) { return +(2 * Math.acos(Math.min(1, Math.abs(b.hold.quaternion.w))) * 180 / Math.PI).toFixed(1); }); },
     calm: function () { Object.assign(S.weather, { speed: 0.3, dens: 0.6, south: 0, storm: 0, press: 0.12 }); },
   };
 })();
