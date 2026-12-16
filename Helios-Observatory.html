@@ -1498,7 +1498,8 @@ void main(){
   gl_FragColor=vec4(c,1.);
 }`,
     }));
-    earth.rotation.z = 0.41;
+    // spin about Earth's own tilted axis: turn first (y), then tilt (z)
+    earth.rotation.order = 'ZYX'; earth.rotation.z = 0.41;
     const earthHold = new T.Group(); earthGroup.add(earthHold); earthHold.add(earth);
     earthGroup.add(new T.Mesh(new T.SphereGeometry(RE * 1.16, 48, 48), new T.ShaderMaterial({
       vertexShader: `varying vec3 vN;varying vec3 vW;void main(){vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
@@ -1684,14 +1685,16 @@ void main(){
       sunU.uTime.value = coronaU.uTime.value = starU.uTime.value = S.t;
       if (S.burst > -50) { S.burst += dt * 3.4; if (S.burst > 22) S.burst = -100; }
       S.flash *= Math.exp(-dt * 1.6); windU.uBurst.value = S.burst;
-      sun.rotation.y = S.t * 0.012;
+      // slow steady spin; eases up to speed over the first few seconds
+      const spinUp = Math.min(1, S.t / 4), spin = spinUp * spinUp * (3 - 2 * spinUp) * (reduce ? 0.3 : 1);
+      sun.rotation.y += dt * 0.07 * spin;
       corona.quaternion.copy(camera.quaternion);
       sunU.uGain.value = 1 + w.storm * 0.08 + S.flash * 0.3; coronaU.uGain.value = 1 + S.flash * 0.9;
 
       S.phase += dt * (0.02 + 0.075 * w.speed) * (reduce ? 0.3 : 1);
       windU.uPhase.value = S.phase; windU.uDens.value = w.dens; windU.uSouth.value = w.south;
 
-      earth.rotation.y += dt * 0.05;
+      earth.rotation.y += dt * 0.16 * spin;
       BODIES.forEach(function (b) {
         if (b === grab || (!b.vx && !b.vy)) return;
         turn(b, b.vx * dt, b.vy * dt);
