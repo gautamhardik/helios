@@ -50,7 +50,7 @@ float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*snoise(p);p=p*2.03+v
   ];
 
   const S = {
-    ready: false, burst: -100, flash: 0, stage: 0, stageNow: 0, veil: 0, t: 0, phase: 0,
+    ready: false, burst: -100, flash: 0, stage: 0, stageNow: 0, stageVel: 0, veil: 0, t: 0, phase: 0,
     pointer: new T.Vector2(), pointerNow: new T.Vector2(),
     weather: { speed: 0.3, dens: 0.6, south: 0, storm: 0, press: 0.12 },
     now: { speed: 0.3, dens: 0.6, south: 0, storm: 0, press: 0.12 },
@@ -278,11 +278,28 @@ void main(){
 
     /* ---------- frame ---------- */
     const pos = new T.Vector3(), tgt = new T.Vector3(), a = new T.Vector3(), b = new T.Vector3();
+    /* Camera path through the stops. The look-at point follows a Catmull-Rom curve, so the
+       camera keeps moving through a stop instead of halting at it. The offset from the
+       look-at point turns along its own curve while its length changes geometrically,
+       so zooming in to Earth (about 4x closer) feels even rather than rushed at the end. */
+    const LOOK = KEYS.map(function (k) { return new T.Vector3().fromArray(k[1]); });
+    const OFF = KEYS.map(function (k) { return new T.Vector3().fromArray(k[0]).sub(new T.Vector3().fromArray(k[1])); });
+    const LEN = OFF.map(function (v) { return v.length(); });
+    function cr(arr, i, f, out) {
+      const n = arr.length - 1, p0 = arr[Math.max(0, i - 1)], p1 = arr[i], p2 = arr[Math.min(n, i + 1)], p3 = arr[Math.min(n, i + 2)];
+      const f2 = f * f, f3 = f2 * f;
+      return out.set(0, 0, 0)
+        .addScaledVector(p0, -0.5 * f3 + f2 - 0.5 * f)
+        .addScaledVector(p1, 1.5 * f3 - 2.5 * f2 + 1)
+        .addScaledVector(p2, -1.5 * f3 + 2 * f2 + 0.5 * f)
+        .addScaledVector(p3, 0.5 * f3 - 0.5 * f2);
+    }
     function rig(stage, outPos, outLook) {
-      const s = Math.max(0, Math.min(KEYS.length - 1, stage)), i = Math.min(KEYS.length - 2, Math.floor(s));
-      let f = s - i; f = f * f * (3 - 2 * f);
-      outPos.fromArray(KEYS[i][0]).lerp(a.fromArray(KEYS[i + 1][0]), f);
-      outLook.fromArray(KEYS[i][1]).lerp(b.fromArray(KEYS[i + 1][1]), f);
+      const s = Math.max(0, Math.min(KEYS.length - 1, stage)), i = Math.min(KEYS.length - 2, Math.floor(s)), f = s - i;
+      cr(LOOK, i, f, outLook);
+      cr(OFF, i, f, b);
+      const len = Math.exp(Math.log(LEN[i]) * (1 - f) + Math.log(LEN[i + 1]) * f);
+      outPos.copy(outLook).add(b.setLength(len));
     }
 
     function resize() {
@@ -363,8 +380,10 @@ void main(){
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       if (document.hidden || S.veil > 0.985) return;
       S.t += dt;
-      const ease = 1 - Math.exp(-dt * (reduce ? 30 : 2.6));
-      S.stageNow += (S.stage - S.stageNow) * ease;
+      // critically damped spring: the camera eases into a move and out of it, never jumps
+      const w0 = reduce ? 14 : 3.4;
+      S.stageVel += (w0 * w0 * (S.stage - S.stageNow) - 2 * w0 * S.stageVel) * dt;
+      S.stageNow += S.stageVel * dt;
       S.pointerNow.lerp(S.pointer, 1 - Math.exp(-dt * 3));
       for (const k in S.now) S.now[k] += (S.weather[k] - S.now[k]) * (1 - Math.exp(-dt * 4));
       const w = S.now;
