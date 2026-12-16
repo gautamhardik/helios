@@ -1,0 +1,25 @@
+split,model,group,alerts,with_catalogue_shock,share
+v1,A,labelled shock,1,1,1
+v1,A,"shock rule fired, any label",1,1,1
+v1,A,all alerts,83,3,0.03614
+v1,B,labelled shock,0,0,
+v1,B,"shock rule fired, any label",0,0,
+v1,B,all alerts,29,4,0.1379
+v1,C,labelled shock,1,1,1
+v1,C,"shock rule fired, any label",1,1,1
+v1,C,all alerts,44,4,0.09091
+v1,D,labelled shock,1,1,1
+v1,D,"shock rule fired, any label",1,1,1
+v1,D,all alerts,45,4,0.08889
+v2,A,labelled shock,10,7,0.7
+v2,A,"shock rule fired, any label",13,8,0.6154
+v2,A,all alerts,176,11,0.0625
+v2,B,labelled shock,11,4,0.3636
+v2,B,"shock rule fired, any label",17,8,0.4706
+v2,B,all alerts,214,19,0.08879
+v2,C,labelled shock,20,8,0.4
+v2,C,"shock rule fired, any label",30,13,0.4333
+v2,C,all alerts,209,20,0.09569
+v2,D,labelled shock,19,7,0.3684
+v2,D,"shock rule fired, any label",29,12,0.4138
+v2,D,all alerts,203,21,0.1034

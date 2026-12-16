@@ -1,0 +1,2 @@
+# store every file byte for byte: verify.py and docs/snapshot.csv check exact SHA-256 digests
+* -text

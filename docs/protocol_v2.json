@@ -1,0 +1,26 @@
+{
+  "development": "2014-2017",
+  "fixed": {
+    "A": 12.0658902529,
+    "B": 0.6173919688106082,
+    "C": 0.6057723349918407,
+    "D": 0.6092681311123878
+  },
+  "fixed_calibration": "2016-2017",
+  "icme": "v1 one-to-one maximum overlap, >=1h; at least one eligible hour.",
+  "impact": "minimum during and following 24h. Also report following 24h alone and eligible 24h windows. No padding at right boundary.",
+  "null": "1000 independent circular shifts of start hours within each calendar year by whole days; seed 42",
+  "primary": "B fixed; show all four and adaptive comparators. No smoothing. Same v1 fits, seed 42.",
+  "quantiles": {
+    "A": 0.975,
+    "B": 0.98,
+    "C": 0.985,
+    "D": 0.985
+  },
+  "selection": "Min sum absolute yearly deviations from 48, then most episode hits, fewest hours, largest q. Rolling 365 days excluding current hour; minimum 4380 scores.",
+  "storm": "Dst <= -50 nT; separate if low samples >=12 h apart. Earliest alert start [-24,+6] relative to first low hour. Positive lead = earlier. Reset at split.",
+  "structure": "RC ejecta overlap >=1h; else 1h speed rise >=40 with density and field ratios >=1.5; else median Tp/Texp <0.5; else 6h rise >=50 with field >=8 and density >=8; else median speed >=500; else unclassified. Same-hour SIR conditions. No Dst.",
+  "training": "2010-2015",
+  "v1": "2018-2020",
+  "v2": "2021-2024"
+}

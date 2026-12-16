@@ -1,0 +1,11 @@
+# local working files, not part of the project
+archive/
+.vercel/
+docs/PROJECT_CHRONICLE.md
+docs/chronicle_archive/
+PS-Science-Vertical.pdf
+Helios-v2.zip
+ref.json
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

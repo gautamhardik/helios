@@ -1,0 +1,37 @@
+{
+  "training": "2010-2015",
+  "validation": "2016-2017",
+  "test": "2018-2020",
+  "primary": "One-to-one maximum total ICME overlap, minimum 1 hour, onset in test, at least one full eligible hour. Half-open UTC intervals.",
+  "budgets": [
+    2,
+    4,
+    8
+  ],
+  "primary_budget": 4,
+  "calibration": "Closest event count on validation, then fewest flagged hours. Reset intervals at split boundaries.",
+  "rules": [
+    "consecutive",
+    "bridge one eligible quiet hour",
+    "at least two consecutive flags"
+  ],
+  "seeds": [
+    42,
+    7,
+    19,
+    73,
+    101
+  ],
+  "widths": {
+    "B": 5,
+    "C": 20,
+    "D": 23
+  },
+  "forest": {
+    "n_estimators": 300,
+    "max_samples": 256
+  },
+  "uncertainty": "5000 paired onset-month bootstrap replicates. 500 random circular shifts on eligible time by calendar year, reject broken durations. Seed 42.",
+  "impact": "Minimum Dst relative to prior six-hour median during alert and next 24h. Controls in same season, baseline within 5 nT, same duration, unflagged through follow-up. Descriptive only.",
+  "decision": "Report all methods. Prefer simpler models when gains are uncertain. No post-test tuning."
+}

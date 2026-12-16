@@ -1,0 +1,9 @@
+sample,model,alerts,paired,median_during,median_after,paired_during,paired_after
+all,A,83,80,-2.5,-24.5,-1.0,-11.5
+all,B,29,27,-2.0,-30.0,1.0,-16.0
+all,C,44,42,-9.5,-26.5,-2.5,-10.5
+all,D,45,40,-10.0,-30.0,-6.0,-13.0
+isolated,A,26,26,-3.0,-21.0,-2.0,-10.5
+isolated,B,13,13,-6.0,-30.0,3.0,-6.5
+isolated,C,22,21,-13.0,-26.75,-2.0,-12.0
+isolated,D,18,18,-17.0,-44.0,-2.75,-13.0

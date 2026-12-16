@@ -1,0 +1,553 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html><head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="publisher" content="Center for Astrophysics">
+<meta name="language" content="en">
+<meta name="date" content="2008-08-01">
+<meta name="author" content="Michael L. Stevens">
+<!-- start header -->
+<meta name="keywords" content="Harvard-Smithsonian Center for Astrophysics,Interplanetary Shock">
+<title>CfA Interplanetary Shock Database</title>
+<!-- end header -->
+<link href="/common/styles/cfastyles.css" rel="stylesheet" type="text/css">
+</head><body>
+<!-- template feature -->
+<table class="page_table" cellspacing="0" cellpadding="0" summary="Banner table" align="left" bgcolor="#FFFFFF">
+<tr><td colspan="2"><!-- start banner table -->
+
+  <style type="text/css" media="all">
+@import url("https://lweb.cfa.harvard.edu/modules/system/system.base.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/modules/system/system.menus.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/modules/system/system.messages.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/modules/system/system.theme.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/modules/contextual/contextual.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/modules/comment/comment.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/modules/field/theme/field.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/modules/google_cse/google_cse.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/modules/node/node.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/modules/user/user.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/modules/views/css/views.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/modules/ctools/css/ctools.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/themes/cfa_theme/skins/cfa_theme_default/cfa-theme-default.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/www3.cfa.harvard.edu/files/fusion/cfa_theme.responsive.grid.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/libraries/superfish/css/superfish.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/libraries/superfish/css/superfish-smallscreen.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/libraries/superfish/css/superfish-navbar.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/libraries/superfish/style/default.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/themes/fusion/fusion_core/css/fusion-style.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/themes/fusion/fusion_core/css/fusion-typography.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/themes/fusion/fusion_core/skins/core/fusion-core-skins.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/sites/all/themes/cfa_theme/css/local.css?no9080");
+@import url("https://lweb.cfa.harvard.edu/common/styles/cfa_drupal.css");
+</style>
+      
+  <meta name="viewport" content="width=device-width" />
+  <meta name="MobileOptimized" content="width" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+    <script type="text/javascript" src="https://lweb.cfa.harvard.edu/misc/jquery.js?v=1.4.4"></script>
+<script type="text/javascript" src="https://lweb.cfa.harvard.edu/misc/jquery.once.js?v=1.2"></script>
+<script type="text/javascript" src="https://lweb.cfa.harvard.edu/misc/drupal.js?no9080"></script>
+<script type="text/javascript" src="https://lweb.cfa.harvard.edu/sites/all/modules/views/js/views-contextual.js?no9080"></script>
+<script type="text/javascript" src="https://lweb.cfa.harvard.edu/modules/contextual/contextual.js?v=1.0"></script>
+<script type="text/javascript" src="https://lweb.cfa.harvard.edu/sites/all/modules/google_cse/google_cse.js?no9080"></script>
+<script type="text/javascript" src="https://lweb.cfa.harvard.edu/sites/all/libraries/superfish/jquery.hoverIntent.minified.js?no9080"></script>
+<script type="text/javascript" src="https://lweb.cfa.harvard.edu/sites/all/libraries/superfish/sfsmallscreen.js?no9080"></script>
+<script type="text/javascript" src="https://lweb.cfa.harvard.edu/sites/all/libraries/superfish/superfish.js?no9080"></script>
+<script type="text/javascript" src="https://lweb.cfa.harvard.edu/sites/all/libraries/superfish/supersubs.js?no9080"></script>
+<script type="text/javascript" src="https://lweb.cfa.harvard.edu/sites/all/modules/superfish/superfish.js?no9080"></script>
+<script type="text/javascript" src="https://lweb.cfa.harvard.edu/sites/all/themes/fusion/fusion_core/js/script.js?no9080"></script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+jQuery.extend(Drupal.settings, {"basePath":"\/","pathPrefix":"","ajaxPageState":{"theme":"cfa_theme","theme_token":"BMV0YccJufDY67026v2zmo0QH1Cw4Z3-1DxQOdhxzWQ","js":{"misc\/jquery.js":1,"misc\/jquery.once.js":1,"misc\/drupal.js":1,"sites\/all\/modules\/views\/js\/views-contextual.js":1,"modules\/contextual\/contextual.js":1,"sites\/all\/modules\/google_cse\/google_cse.js":1,"sites\/all\/libraries\/colorbox\/jquery.colorbox-min.js":1,"sites\/all\/modules\/colorbox\/js\/colorbox.js":1,"sites\/all\/modules\/colorbox\/styles\/default\/colorbox_style.js":1,"sites\/all\/modules\/colorbox\/js\/colorbox_load.js":1,"sites\/all\/libraries\/superfish\/jquery.hoverIntent.minified.js":1,"sites\/all\/libraries\/superfish\/sfsmallscreen.js":1,"sites\/all\/libraries\/superfish\/superfish.js":1,"sites\/all\/libraries\/superfish\/supersubs.js":1,"sites\/all\/modules\/superfish\/superfish.js":1,"sites\/all\/themes\/fusion\/fusion_core\/js\/script.js":1},"css":{"modules\/system\/system.base.css":1,"modules\/system\/system.menus.css":1,"modules\/system\/system.messages.css":1,"modules\/system\/system.theme.css":1,"modules\/contextual\/contextual.css":1,"modules\/book\/book.css":1,"sites\/all\/modules\/calendar\/css\/calendar_multiday.css":1,"modules\/comment\/comment.css":1,"sites\/all\/modules\/date\/date_api\/date.css":1,"sites\/all\/modules\/date\/date_popup\/themes\/datepicker.1.7.css":1,"sites\/all\/modules\/date\/date_repeat_field\/date_repeat_field.css":1,"modules\/field\/theme\/field.css":1,"sites\/all\/modules\/google_cse\/google_cse.css":1,"modules\/node\/node.css":1,"modules\/search\/search.css":1,"modules\/user\/user.css":1,"sites\/all\/modules\/views\/css\/views.css":1,"sites\/all\/modules\/colorbox\/styles\/default\/colorbox_style.css":1,"sites\/all\/modules\/ctools\/css\/ctools.css":1,"sites\/all\/themes\/cfa_theme\/skins\/cfa_theme_default\/cfa-theme-default.css":1,"public:\/\/fusion\/cfa_theme.responsive.grid.css":1,"sites\/all\/libraries\/superfish\/css\/superfish.css":1,"sites\/all\/libraries\/superfish\/css\/superfish-smallscreen.css":1,"sites\/all\/libraries\/superfish\/css\/superfish-navbar.css":1,"sites\/all\/libraries\/superfish\/style\/default.css":1,"sites\/all\/themes\/fusion\/fusion_core\/css\/fusion-style.css":1,"sites\/all\/themes\/fusion\/fusion_core\/css\/fusion-typography.css":1,"sites\/all\/themes\/fusion\/fusion_core\/skins\/core\/fusion-core-skins.css":1,"sites\/all\/themes\/cfa_theme\/css\/fusion-starter-style.css":1,"sites\/all\/themes\/cfa_theme\/css\/local.css":1}},"colorbox":{"opacity":"0.85","current":"{current} of {total}","previous":"\u00ab Prev","next":"Next \u00bb","close":"Close","maxWidth":"98%","maxHeight":"98%","fixed":true,"mobiledetect":true,"mobiledevicewidth":"480px"},"googleCSE":{"cx":"007824057196517177806:83rjfdqssky","language":"","resultsWidth":600,"domain":"www.google.com"},"superfish":{"1":{"id":"1","sf":{"pathClass":"custom-trail","animation":{"opacity":"show"},"speed":"\u0027fast\u0027","autoArrows":false,"dropShadows":false,"disableHI":false},"plugins":{"supposition":false,"bgiframe":false,"supersubs":{"minWidth":"12","maxWidth":"27","extraWidth":1}}}}});
+//--><!]]>
+</script>
+
+
+</head>
+<body id="pid-sao" class="html not-front not-logged-in one-sidebar sidebar-second page-node page-node- page-node-124 node-type-page font-family-tahoma font-size-12 grid-type-960 grid-width-16 sidebars-split" >
+<div id="skip-link">
+<a href="#main-content-area">Skip to main content area</a>
+</div>
+    
+<div id="page" class="page">
+<div id="page-inner" class="page-inner">
+      
+      <!-- header-group region: width = grid_width -->
+      <div id="header-group-wrapper" class="header-group-wrapper full-width clearfix">
+        <div id="header-group" class="header-group region grid16-16">
+          <div id="header-group-inner" class="header-group-inner inner clearfix">
+
+            
+            <div id="block-block-6" class="block block-block contextual-links-region first  odd">
+  <div class="gutter inner clearfix">
+    <div class="content clearfix">
+
+      <p><a href="/"><img src="/sites/all/themes/cfa_theme/images/cfa_theme_logo_black.png" alt="CfA logo"></a></p>
+
+
+</div>
+</div><!-- /block-inner -->
+</div><!-- /block -->
+
+<!-- second-menu region -->
+<div id="block-menu-secondary-menu" class="block block-menu contextual-links-region fusion-inline-menu   even">
+  <div class="gutter inner clearfix">
+    <div class="content clearfix">
+      <ul class="menu"><li class="first leaf"><a href="/" title="Center for Astrophysics Home">CfA Home</a></li>
+<li class="leaf"><a href="/hco" title="Harvard College Observatory Home">HCO Home</a></li>
+<li class="leaf"><a href="/sao" title="Smithsonian Astrophysical Observatory Home">SAO Home</a></li>
+<li class="last leaf"><a href="/advancement/donate" title="">Donate</a></li>
+</ul>    </div>
+  </div><!-- /block-inner -->
+</div><!-- /block -->
+
+<div id="block-google_cse-google_cse" class="block block-google-cse contextual-links-region  last odd">
+  <div class="gutter inner clearfix">
+            <div class="contextual-links-wrapper contextual-links-processed"><a class="contextual-links-trigger" href="#">Configure</a><ul class="contextual-links"><li class="block-configure first"><a href="https://lweb.cfa.harvard.edu/admin/structure/block/manage/google_cse/google_cse/configure?destination=node/788">Configure block</a></li>
+<li class="fusion-apply-block-configure last"><a href="https://lweb.cfa.harvard.edu/admin/appearance/fusion/edit/nojs/block/google_cse__google_cse/configure?destination=node/788">Edit skin</a></li>
+</ul></div>
+    <div class="content clearfix">
+  <form action="/search/google" method="post" id="google-cse-results-searchbox-form" accept-charset="UTF-8"><div><input name="cx" value="005794453563603945234:wfjo8303yfo" type="hidden">
+<input name="cof" value="FORID:0" type="hidden">
+<div class="form-item form-type-textfield form-item-query">
+  <label for="edit-query">Enter your keywords </label>
+ <input style="background: rgb(255, 255, 255) url(&quot;https://www.google.com/cse/intl//images/google_custom_search_watermark.gif&quot;) no-repeat scroll left center;" id="edit-query" name="keys" size="40" maxlength="128" class="form-text" type="text">
+</div>
+<input id="edit-sa" name="op" value="Search" class="form-submit" type="submit"><input name="form_build_id" value="form-CRZfKbKKmnAJsDgyxob9FAZcqVw3kxi-nEDZl-iLk-E" type="hidden">
+<input name="form_token" value="bQ91iKNdMiM19AlBLHAiNM2W0Dbtp39kWJS2D6BH98s" type="hidden">
+<input name="form_id" value="google_cse_results_searchbox_form" type="hidden">
+</div><input value="https://lweb.cfa.harvard.edu/" name="siteurl" type="hidden"></form>
+<div id="google-cse-results">
+  <noscript>
+    <a href="http://www.google.com/cse?query=&amp;cx=005794453563603945234%3Awfjo8303yfo&amp;cof=FORID%3A0&amp;sitesearch=">View the results at Google</a>, or enable JavaScript to view them here.  </noscript>
+</div>
+    </div>
+  </div><!-- /block-inner -->
+</div><!-- /block -->
+
+            
+<!-- main-menu region -->
+<div id="main-menu-wrapper" class="main-menu-wrapper full-width clearfix">
+  <div id="main-menu" class="region region-main-menu main-menu  grid16-16">
+    <div id="main-menu-inner" class="main-menu-inner inner">
+      <div id="block-superfish-1" class="block block-superfish contextual-links-region fusion-center first last odd">
+  <div class="gutter inner clearfix">
+    <div class="content clearfix">
+      <ul id="superfish-1" class="menu sf-menu sf-main-menu sf-navbar sf-style-default sf-total-items-7 sf-parent-items-6 sf-single-items-1"><li id="menu-6296-1" class="first odd sf-item-1 sf-depth-1 sf-total-children-5 sf-parent-children-0 sf-single-children-5 menuparent"><a href="/about/aboutCfA" title="History, Contact Information, Welcome" class="sf-depth-1 menuparent">About</a><ul><li id="menu-5796-1" class="first odd sf-item-1 sf-depth-2 sf-no-children"><a href="/about/welcome" title="Welcome from the Director" class="sf-depth-2">Welcome to CfA</a></li><li id="menu-6643-1" class="middle even sf-item-2 sf-depth-2 sf-no-children"><a href="/about/history" title="" class="sf-depth-2">CfA History</a></li><li id="menu-5400-1" class="middle odd sf-item-3 sf-depth-2 sf-no-children"><a href="/about/aboutSAO" class="sf-depth-2">SAO History</a></li><li id="menu-5794-1" class="middle even sf-item-4 sf-depth-2 sf-no-children"><a href="/about/contact" title="Contact Information" class="sf-depth-2">Contact Us</a></li><li id="menu-7620-1" class="last odd sf-item-5 sf-depth-2 sf-no-children"><a href="/prizes-awards" title="Awards to CfA Researchers" class="sf-depth-2">Prizes and Awards</a></li></ul></li><li id="menu-5782-1" class="middle even sf-item-2 sf-depth-1 sf-total-children-6 sf-parent-children-0 sf-single-children-6 menuparent"><a href="/researchtopics" title="CfA Research" class="sf-depth-1 menuparent">Research</a><ul><li id="menu-6652-1" class="first odd sf-item-1 sf-depth-2 sf-no-children"><a href="/research/Our-Solar-System" title="Our Solar System" class="sf-depth-2">Our Solar System</a></li><li id="menu-7630-1" class="middle even sf-item-2 sf-depth-2 sf-no-children"><a href="/research/Stars%2C-Planets-and-Origins" title="
+Dark absorption bands in stellar spectra
+Stars, Planets and Origins " class="sf-depth-2">Stars, Planets and Origins</a></li><li id="menu-6654-1" class="middle odd sf-item-3 sf-depth-2 sf-no-children"><a href="/research/Galaxies" title="Galaxies" class="sf-depth-2">Galaxies</a></li><li id="menu-6655-1" class="middle even sf-item-4 sf-depth-2 sf-no-children"><a href="/research/Cosmology" title="Cosmology" class="sf-depth-2">Cosmology</a></li><li id="menu-6656-1" class="middle odd sf-item-5 sf-depth-2 sf-no-children"><a href="/research/Laboratory-Astrophysics" title="Laboratory Astrophysics" class="sf-depth-2">Laboratory Astrophysics</a></li><li id="menu-6657-1" class="last even sf-item-6 sf-depth-2 sf-no-children"><a href="/research/Extreme-Astrophysics" title="Extreme Astrophysics" class="sf-depth-2">Extreme Astrophysics</a></li></ul></li><li id="menu-570-1" class="middle odd sf-item-3 sf-depth-1 sf-no-children"><a href="/education-outreach" title="Outreach, Education Research and Resources" class="sf-depth-1">Education &amp; Outreach</a></li><li id="menu-4525-1" class="middle even sf-item-4 sf-depth-1 sf-total-children-5 sf-parent-children-0 sf-single-children-5 menuparent"><a href="/facilities" title="Staff Locations, Telescopes, Centers" class="sf-depth-1 menuparent">Facilities</a><ul><li id="menu-4531-1" class="first odd sf-item-1 sf-depth-2 sf-no-children"><a href="/facilities/Staff-Locations" title="" class="sf-depth-2">Staff Locations</a></li><li id="menu-4532-1" class="middle even sf-item-2 sf-depth-2 sf-no-children"><a href="/facilities/Ground-Based-Telescopes" title="" class="sf-depth-2">Ground-Based Telescopes</a></li><li id="menu-4533-1" class="middle odd sf-item-3 sf-depth-2 sf-no-children"><a href="/facilities/Space-Based-Telescopes" title="" class="sf-depth-2">Space-Based Telescopes</a></li><li id="menu-4534-1" class="middle even sf-item-4 sf-depth-2 sf-no-children"><a href="/facilities/Centers" title="" class="sf-depth-2">Centers</a></li><li id="menu-7725-1" class="last odd sf-item-5 sf-depth-2 sf-no-children"><a href="/facilities/Resources-and-Library" title="IT, Engineering, Library" class="sf-depth-2">Engineering, IT,  Library</a></li></ul></li><li id="menu-5402-1" class="middle odd sf-item-5 sf-depth-1 sf-total-children-5 sf-parent-children-0 sf-single-children-5 menuparent"><a href="/opportunities" title="Employment, Doctoral Programs, and More" class="sf-depth-1 menuparent">Opportunities</a><ul><li id="menu-5403-1" class="first odd sf-item-1 sf-depth-2 sf-no-children"><a href="https://lweb.cfa.harvard.edu/hr/postings/index.html" title="Postings" class="sf-depth-2">SAO Employment</a></li><li id="menu-6645-1" class="middle even sf-item-2 sf-depth-2 sf-no-children"><a href="/opportunities/visiting-scientist" title="Visiting Scientists" class="sf-depth-2">Visiting Scientists</a></li><li id="menu-6646-1" class="middle odd sf-item-3 sf-depth-2 sf-no-children"><a href="/opportunities/fellowships" title="Postdoctoral Fellowships" class="sf-depth-2">Postdoctoral Fellowships</a></li><li id="menu-6647-1" class="middle even sf-item-4 sf-depth-2 sf-no-children"><a href="/opportunities/graduate_programs" title="Graduate Programs" class="sf-depth-2"> Graduate Programs</a></li><li id="menu-6648-1" class="last odd sf-item-5 sf-depth-2 sf-no-children"><a href="/opportunities/undergrad_programs" title="Undergraduate Programs" class="sf-depth-2">Undergraduate Programs</a></li></ul></li><li id="menu-573-1" class="active-trail middle even sf-item-6 sf-depth-1 sf-total-children-4 sf-parent-children-0 sf-single-children-4 menuparent"><a href="/events" title="Public Events, Lectures, and Seminars" class="sf-depth-1 menuparent active">Events</a><ul><li id="menu-6295-1" class="first odd sf-item-1 sf-depth-2 sf-no-children"><a href="/publicevents" title="" class="sf-depth-2">For the Public</a></li><li id="menu-6649-1" class="middle even sf-item-2 sf-depth-2 sf-no-children"><a href="https://lweb.cfa.harvard.edu/events/colloquia/index.html" title="Colloquium" class="sf-depth-2">Colloquium</a></li><li id="menu-6650-1" class="middle odd sf-item-3 sf-depth-2 sf-no-children"><a href="/events/seminars" title="Seminars" class="sf-depth-2">Seminars</a></li><li id="menu-6651-1" class="last even sf-item-4 sf-depth-2 sf-no-children"><a href="https://lweb.cfa.harvard.edu/events/calendar/latest.html" title="Weekly Calendar of Events" class="sf-depth-2">Weekly Calendar</a></li></ul></li><li id="menu-6662-1" class="last odd sf-item-7 sf-depth-1 sf-total-children-4 sf-parent-children-0 sf-single-children-4 menuparent"><a href="/news/latest" title="News Releases, Features and Science Updates" class="sf-depth-1 menuparent">News</a><ul><li id="menu-6663-1" class="first odd sf-item-1 sf-depth-2 sf-no-children"><a href="/news/latest" title="News Releases" class="sf-depth-2">News Releases</a></li><li id="menu-6664-1" class="middle even sf-item-2 sf-depth-2 sf-no-children"><a href="/news/features" title="Features" class="sf-depth-2">Features</a></li><li id="menu-6665-1" class="middle odd sf-item-3 sf-depth-2 sf-no-children"><a href="/news/updates" title="Science Updates" class="sf-depth-2">Science Updates</a></li><li id="menu-10276-1" class="last even sf-item-4 sf-depth-2 sf-no-children"><a href="http://eepurl.com/cr1hnD" title="e-Newsletter" class="sf-depth-2">e-News Signup</a></li></ul></li></ul>    </div>
+  </div><!-- /block-inner -->
+</div><!-- /block -->
+    </div><!-- /main-menu-inner -->
+  </div><!-- /main-menu -->
+</div><!-- /main-menu-wrapper -->
+          </div><!-- /header-group-inner -->
+        </div><!-- /header-group -->
+      </div><!-- /header-group-wrapper -->
+
+</div><!-- /page-inner -->
+</div><!-- /page -->
+
+<!-- end banner table -->
+
+</td></tr>
+<tr align="left" valign="top">
+ <td class="page_left1"><!-- start navagition -->
+<p class="navigation">
+&nbsp;</p>
+<ul class ="mainnav">
+<li class = "mainnav"><a href="/shocks/" class="leftnav">Back to Shock Database home</a> </li>
+</ul>
+<ul class ="mainnav">
+<li class = "mainnav"><a href="index.html" class="leftnav">Back to spacecraft home</a></li>
+<li class = "mainnav"><a href="wi_1995.html" class="leftnav">1995</a></li>
+<li class = "mainnav"><a href="wi_1996.html" class="leftnav">1996</a></li>
+<li class = "mainnav"><a href="wi_1997.html" class="leftnav">1997</a></li>
+<li class = "mainnav"><a href="wi_1998.html" class="leftnav">1998</a></li>
+<li class = "mainnav"><a href="wi_1999.html" class="leftnav">1999</a></li>
+<li class = "mainnav"><a href="wi_2000.html" class="leftnav">2000</a></li>
+<li class = "mainnav"><a href="wi_2001.html" class="leftnav">2001</a></li>
+<li class = "mainnav"><a href="wi_2002.html" class="leftnav">2002</a></li>
+<li class = "mainnav"><a href="wi_2003.html" class="leftnav">2003</a></li>
+<li class = "mainnav"><a href="wi_2004.html" class="leftnav">2004</a></li>
+<li class = "mainnav"><a href="wi_2005.html" class="leftnav">2005</a></li>
+<li class = "mainnav"><a href="wi_2006.html" class="leftnav">2006</a></li>
+<li class = "mainnav"><a href="wi_2007.html" class="leftnav">2007</a></li>
+<li class = "mainnav"><a href="wi_2008.html" class="leftnav">2008</a></li>
+<li class = "mainnav"><a href="wi_2009.html" class="leftnav">2009</a></li>
+<li class = "mainnav"><a href="wi_2010.html" class="leftnav">2010</a></li>
+<li class = "mainnav"><a href="wi_2011.html" class="leftnav">2011</a></li>
+<li class = "mainnav"><a href="wi_2012.html" class="leftnav">2012</a></li>
+<li class = "mainnav"><a href="wi_2013.html" class="leftnav">2013</a></li>
+<li class = "mainnav"><a href="wi_2014.html" class="leftnav">2014</a></li>
+<li class = "mainnav"><a href="wi_2015.html" class="leftnav">2015</a></li>
+<li class = "mainnav"><a href="wi_2016.html" class="leftnav">2016</a></li>
+<li class = "mainnav"><a href="wi_2017.html" class="leftnav">2017</a></li>
+<li class = "mainnav"><a href="wi_2018.html" class="leftnav">2018</a></li>
+<li class = "mainnav"><a href="wi_2019.html" class="leftnav">2019</a></li>
+<li class = "mainnav"><a href="wi_2020.html" class="leftnav">2020</a></li>
+<li class = "mainnav"><a href="wi_2021.html" class="leftnav">2021</a></li>
+<li class = "mainnav"><a href="wi_2022.html" class="leftnav">2022</a></li>
+<li class = "mainnav"><a href="wi_2023.html" class="leftnav">2023</a></li>
+<li class = "mainnav"><a href="wi_2024.html" class="leftnav">2024</a></li>
+</ul>
+<!-- end navigation -->
+</td>
+ <td class="page_right" rowspan="2">
+<!-- open content table -->
+<table class="content_table" border="0" cellspacing="0" cellpadding="0">
+<tr align="left" valign="top">
+ <td class="spacer" rowspan="2"><img src=" /common/images/cleardot.gif" width="30" height="10" alt=" "></td>
+ <td class="spacer"><img src=" /common/images/cleardot.gif" width="490" height="10" alt=" "></td>
+ <td class="spacer" rowspan="2"><img src=" /common/images/cleardot.gif" width="30" height="10" alt=" "></td>
+</tr><tr align="left" valign="top">
+ <td class="content_heading">
+<!-- start content heading -->
+CfA Interplanetary Shock Database - Yearly Summary
+<!-- end content heading -->
+ </td>
+</tr><tr align="left" valign="top">
+ <td colspan="5">&nbsp;</td>
+</tr><tr align="left" valign="top">
+ <td><img src=" /common/images/cleardot.gif" width="5" height="250" alt=" "></td><td class="content">
+<!-- start content -->
+<table style="width: 100%; text-align: left;" border="1" cellpadding="2"
+cellspacing="2">
+<tbody>
+<tr>
+<td
+style="vertical-align: top; text-align: center; color: rgb(51, 51, 255);">Year<br>
+</td>
+<td
+style="vertical-align: top; text-align: center; color: rgb(51, 51, 255);">Month<br>
+</td>
+<td
+style="vertical-align: top; text-align: center; color: rgb(51, 51, 255);">Day<br>
+</td>
+<td
+style="vertical-align: top; text-align: center; color: rgb(51, 51, 255);">DOY<br>
+</td>
+<td
+style="vertical-align: top; text-align: center; color: rgb(51, 51, 255);">UT<br>
+</td>
+<td
+style="vertical-align: top; text-align: center; color: rgb(51, 51, 255);">X<br>
+</td>
+<td
+style="vertical-align: top; text-align: center; color: rgb(51, 51, 255);">Y<br>
+</td>
+<td
+style="vertical-align: top; text-align: center; color: rgb(51, 51, 255);">Z<br>
+</td>
+<td
+style="vertical-align: top; text-align: center; color: rgb(51, 51, 255);">Type<br>
+</td>
+<td
+style="vertical-align: top; text-align: center; color: rgb(51, 51, 255);">URL<br>
+</td>
+<td style="vertical-align: top; text-align: center;"><span
+style="color: rgb(51, 51, 255);">Updated</span><br>
+</td>
+</tr>
+<tr>
+<td style="vertical-align: top;">2024<br>
+</td>
+<td style="vertical-align: top;">01<br>
+</td>
+<td style="vertical-align: top;">03<br>
+</td>
+<td style="vertical-align: top;">  3.199149</td>
+<td style="vertical-align: top;">0446<br>
+</td>
+<td style="vertical-align: top;"> 256.94<br>
+</td>
+<td style="vertical-align: top;">  15.54<br>
+</td>
+<td style="vertical-align: top;">  12.99<br>
+</td>
+<td style="vertical-align: top;">FF<br>
+</td>
+<td style="vertical-align: top;"><a href="./00890/wi_00890.html">link</a><br>
+</td>
+<td style="vertical-align: top;">Wed Aug 28 21:14:03 2024<br>
+</td>
+</tr>
+<tr>
+<td style="vertical-align: top;">2024<br>
+</td>
+<td style="vertical-align: top;">01<br>
+</td>
+<td style="vertical-align: top;">03<br>
+</td>
+<td style="vertical-align: top;">  3.596892</td>
+<td style="vertical-align: top;">1419<br>
+</td>
+<td style="vertical-align: top;"> 257.09<br>
+</td>
+<td style="vertical-align: top;">  14.12<br>
+</td>
+<td style="vertical-align: top;">  13.01<br>
+</td>
+<td style="vertical-align: top;">FF<br>
+</td>
+<td style="vertical-align: top;"><a href="./00891/wi_00891.html">link</a><br>
+</td>
+<td style="vertical-align: top;">Wed Aug 28 21:14:31 2024<br>
+</td>
+</tr>
+<tr>
+<td style="vertical-align: top;">2024<br>
+</td>
+<td style="vertical-align: top;">03<br>
+</td>
+<td style="vertical-align: top;">03<br>
+</td>
+<td style="vertical-align: top;"> 63.378767</td>
+<td style="vertical-align: top;">0905<br>
+</td>
+<td style="vertical-align: top;"> 206.95<br>
+</td>
+<td style="vertical-align: top;"> -95.13<br>
+</td>
+<td style="vertical-align: top;">  -2.62<br>
+</td>
+<td style="vertical-align: top;">FF<br>
+</td>
+<td style="vertical-align: top;"><a href="./00892/wi_00892.html">link</a><br>
+</td>
+<td style="vertical-align: top;">Wed Aug 28 21:15:02 2024<br>
+</td>
+</tr>
+<tr>
+<td style="vertical-align: top;">2024<br>
+</td>
+<td style="vertical-align: top;">03<br>
+</td>
+<td style="vertical-align: top;">24<br>
+</td>
+<td style="vertical-align: top;"> 84.592830</td>
+<td style="vertical-align: top;">1413<br>
+</td>
+<td style="vertical-align: top;"> 196.98<br>
+</td>
+<td style="vertical-align: top;"> -39.81<br>
+</td>
+<td style="vertical-align: top;">  -9.58<br>
+</td>
+<td style="vertical-align: top;">FF<br>
+</td>
+<td style="vertical-align: top;"><a href="./00893/wi_00893.html">link</a><br>
+</td>
+<td style="vertical-align: top;">Wed Aug 28 21:15:39 2024<br>
+</td>
+</tr>
+<tr>
+<td style="vertical-align: top;">2024<br>
+</td>
+<td style="vertical-align: top;">03<br>
+</td>
+<td style="vertical-align: top;">25<br>
+</td>
+<td style="vertical-align: top;"> 85.420052</td>
+<td style="vertical-align: top;">1004<br>
+</td>
+<td style="vertical-align: top;"> 196.89<br>
+</td>
+<td style="vertical-align: top;"> -36.98<br>
+</td>
+<td style="vertical-align: top;">  -9.75<br>
+</td>
+<td style="vertical-align: top;">FR<br>
+</td>
+<td style="vertical-align: top;"><a href="./00894/wi_00894.html">link</a><br>
+</td>
+<td style="vertical-align: top;">Wed Aug 28 21:16:09 2024<br>
+</td>
+</tr>
+<tr>
+<td style="vertical-align: top;">2024<br>
+</td>
+<td style="vertical-align: top;">05<br>
+</td>
+<td style="vertical-align: top;">10<br>
+</td>
+<td style="vertical-align: top;">131.692622</td>
+<td style="vertical-align: top;">1637<br>
+</td>
+<td style="vertical-align: top;"> 215.56<br>
+</td>
+<td style="vertical-align: top;"> 100.76<br>
+</td>
+<td style="vertical-align: top;">  -1.02<br>
+</td>
+<td style="vertical-align: top;">FF<br>
+</td>
+<td style="vertical-align: top;"><a href="./00897/wi_00897.html">link</a><br>
+</td>
+<td style="vertical-align: top;">Wed Aug 28 21:17:39 2024<br>
+</td>
+</tr>
+<tr>
+<td style="vertical-align: top;">2024<br>
+</td>
+<td style="vertical-align: top;">05<br>
+</td>
+<td style="vertical-align: top;">12<br>
+</td>
+<td style="vertical-align: top;">133.381580</td>
+<td style="vertical-align: top;">0909<br>
+</td>
+<td style="vertical-align: top;"> 217.18<br>
+</td>
+<td style="vertical-align: top;"> 102.31<br>
+</td>
+<td style="vertical-align: top;">  -0.31<br>
+</td>
+<td style="vertical-align: top;">FF<br>
+</td>
+<td style="vertical-align: top;"><a href="./00898/wi_00898.html">link</a><br>
+</td>
+<td style="vertical-align: top;">Wed Aug 28 21:18:09 2024<br>
+</td>
+</tr>
+<tr>
+<td style="vertical-align: top;">2024<br>
+</td>
+<td style="vertical-align: top;">05<br>
+</td>
+<td style="vertical-align: top;">13<br>
+</td>
+<td style="vertical-align: top;">134.973073</td>
+<td style="vertical-align: top;">2321<br>
+</td>
+<td style="vertical-align: top;"> 218.70<br>
+</td>
+<td style="vertical-align: top;"> 103.37<br>
+</td>
+<td style="vertical-align: top;">   0.34<br>
+</td>
+<td style="vertical-align: top;">FF<br>
+</td>
+<td style="vertical-align: top;"><a href="./00899/wi_00899.html">link</a><br>
+</td>
+<td style="vertical-align: top;">Wed Aug 28 21:18:38 2024<br>
+</td>
+</tr>
+</tbody>
+</table>
+<br>
+<!-- Site Meter -->
+<script type="text/javascript" src="http://s11.sitemeter.com/js/counter.js?site=s11jkasper">
+</script>
+<noscript>
+<a href="http://s11.sitemeter.com/stats.asp?site=s11jkasper" target="_top">
+<img src="http://s11.sitemeter.com/meter.asp?site=s11jkasper" alt="Site Meter" border="0"/></a>
+</noscript>
+<!-- Copyright (c)2006 Site Meter -->
+<div style="text-align: right;"><font color="#3333ff"><span
+ style="color: rgb(0, 0, 0);">Page updated Wed Aug 28 21:49:44 2024 <br>
+Michael L Stevens
+(mstevens@cfa.harvard.edu)</span></font><br>
+<font color="#3333ff"><span style="color: rgb(0, 0, 0);"></span></font></div>
+</body>
+</html>
+
+<!-- end content -->
+ </td><td class="strut">&nbsp;</td>
+<td>&nbsp;</td>
+</tr><tr align="left" valign="top">
+<td colspan="5" class="spacer">&nbsp;</td>
+</tr></table>
+<!-- close content table -->
+ </td>
+</tr>
+<tr><td class="page_left2"><!-- SectionPhoto --><br>
+<img src="/shocks/solar.jpg" alt="Section Photo" width="156" height="180"></td></tr>
+<tr><td colspan="3"><!-- open footer table -->
+
+<div id="footer-wrapper" class="footer-wrapper full-width clearfix">
+  <div id="footer" class="region region-footer footer  grid16-16">
+    <div id="footer-inner" class="footer-inner inner">
+      <div id="block-menu-menu-footerlinks" class="block block-menu block-background-gray first  odd">
+  <div class="gutter inner clearfix">
+            
+    <div class="content clearfix">
+      <ul class="menu"><li class="first leaf"><a href="https://lweb.cfa.harvard.edu/advancement" title="Advancement Office">Advancement</a></li>
+<li class="leaf"><a href="https://lweb.cfa.harvard.edu/about/contact" title="Directions, Phone Numbers, Mailing Address">Contacts</a></li>
+<li class="leaf"><a href="http://astronomy.fas.harvard.edu/" title="Harvard University Dept. of Astronomy">Dept. of Astronomy</a></li>
+<li class="leaf"><a href="https://www.cfa.harvard.edu/do/index.html" title="Director's Office Information">Director's Office</a></li>
+<li class="leaf"><a href="https://www.cfa.harvard.edu/internal/" title="CfA Intranet">Intranet</a></li>
+<li class="leaf"><a href="https://lweb.cfa.harvard.edu/content/privacy-statement" title="Privacy Policy Statements">Privacy</a></li>
+<li class="last leaf active-trail"><a href="https://lweb.cfa.harvard.edu/cfa-resources" title="Resources for different audiences" class="active-trail active">Resources</a></li>
+</ul>    </div>
+  </div><!-- /block-inner -->
+</div><!-- /block -->
+<div id="block-block-2" class="block block-block   even">
+  <div class="gutter inner clearfix">
+            
+    <div class="content clearfix">
+      <p class="footer-center">CENTER FOR ASTROPHYSICS&nbsp;&nbsp;|&nbsp;&nbsp;HARVARD &amp; SMITHSONIAN<br>
+60 GARDEN STREET, CAMBRIDGE, MA 02138</p>
+    </div>
+  </div><!-- /block-inner -->
+</div><!-- /block -->
+<div id="block-on_the_web-0" class="block block-on-the-web feature-box-block-180  last odd">
+  <div class="gutter inner clearfix">
+            
+    <div class="content clearfix">
+      <span class="on-the-web otw-facebook"><a href="https://www.facebook.com/CenterForAstrophysicsHarvardSmithsonian" title="Find Us on Facebook" rel="nofollow" target="_blank"><img src="/sites/all/modules/on_the_web/images/sm/facebook.png" alt="Find Us on Facebook" title="Find Us on Facebook"></a></span><span class="on-the-web otw-twitter"><a href="https://twitter.com/CenterForAstro" title="Find Us on Twitter" rel="nofollow" target="_blank"><img src="/sites/all/modules/on_the_web/images/sm/twitter.png" alt="Find Us on Twitter" title="Find Us on Twitter"></a></span><span class="on-the-web otw-youtube"><a href="https://www.youtube.com/user/ObsNights" title="Find Us on YouTube" rel="nofollow" target="_blank"><img src="/sites/all/modules/on_the_web/images/sm/youtube.png" alt="Find Us on YouTube" title="Find Us on YouTube"></a></span>    </div>
+  </div><!-- /block-inner -->
+</div><!-- /block -->
+    </div><!-- /footer-inner -->
+  </div><!-- /footer -->
+</div><!-- /footer-wrapper -->
+    </div><!-- /page-inner -->
+  </div><!-- /page -->
+
+<!-- close footer table -->
+
+<!-- open google an -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JWY2VQQ199"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JWY2VQQ199');
+</script>
+<!-- close google an -->
+
+<!-- open SI webtrends -->
+<!-- START OF SmartSource Data Collector TAG -->
+<!-- Copyright (c) 1996-2012 Webtrends Inc.  All rights reserved. -->
+<!-- Version: 9.4.0 -->
+<!-- Tag Builder Version: 4.1  -->
+<!-- Created: 11/21/2012 5:00:32 PM -->
+<script src="/common/webtrends/webtrends.js" type="text/javascript"></script>
+<!-- ----------------------------------------------------------------------------------- -->
+<!-- Warning: The two script blocks below must remain inline. Moving them to an external -->
+<!-- JavaScript include file can cause serious problems with cross-domain tracking.      -->
+<!-- ----------------------------------------------------------------------------------- -->
+<script type="text/javascript">
+//<![CDATA[
+var _tag=new WebTrends();
+_tag.dcsGetId();
+//]]>
+</script>
+<script type="text/javascript">
+//<![CDATA[
+_tag.dcsCustom=function(){
+// Add custom parameters here.
+//_tag.DCSext.param_name=param_value;
+}
+_tag.dcsCollect();
+//]]>
+</script>
+<noscript>
+<div><img alt="DCSIMG" id="DCSIMG" width="1" height="1" src="//logs1.smithsonian.museum/dcsxkx59ubdzpxfcvjqxshx06_5r8l/njs.gif?dcsuri=/nojavascript&amp;WT.js=No&amp;WT.tv=9.4.0&amp;dcssip=www3.cfa.harvard.edu"/></div>
+</noscript>
+<!-- END OF SmartSource Data Collector TAG -->
+<!-- close SI webtrends -->
+</td></tr>
+</table></body></html>

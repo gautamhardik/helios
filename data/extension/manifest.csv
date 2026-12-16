@@ -1,0 +1,10 @@
+file,url,status,sha256
+omni2_2021.dat,https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_2021.dat,OMNI2,c7a68a97abddd6842f26225b6ac5761cdb2f375aca2b5f53b752f7158ed2f211
+dst_2021.csv,https://wdc.kugi.kyoto-u.ac.jp/dst_provisional/2021{MM}/index.html,provisional,d5e166b00cdca1821caa75cabc88fd376424265071ab080925ca6aa64beaa999
+omni2_2022.dat,https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_2022.dat,OMNI2,413ac4895d24cab0af4861710c437f12efab44f3cd6c814a614815fa0f2c8d88
+dst_2022.csv,https://wdc.kugi.kyoto-u.ac.jp/dst_provisional/2022{MM}/index.html,provisional,50e8e650a8afb28cf369c052635e108329a6cc649815e45d04170ffb33576260
+omni2_2023.dat,https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_2023.dat,OMNI2,df74e09c22b126841835c0add8c46933b93118c33a1978f7e977f9488cf7d743
+dst_2023.csv,https://wdc.kugi.kyoto-u.ac.jp/dst_provisional/2023{MM}/index.html,provisional,8e25f9b9c372e8baafa471a371cbbd661687b50b5755c5a301c3c97747249475
+omni2_2024.dat,https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/omni2_2024.dat,OMNI2,41f3b5891ce3f1220719d5c1ea808f3014f28a1704557d3363eefb5ee7c249b1
+dst_2024.csv,https://wdc.kugi.kyoto-u.ac.jp/dst_provisional/2024{MM}/index.html,provisional,9d2aaffa2a69d794df08905545f2314e0c6b0159c48424ad0c3f93f3dbe90d40
+icme.csv,https://izw1.caltech.edu/ACE/ASC/DATA/level3/icmetable2.html,ejecta onset 2021-2024,730240a5d369ff153dd88d5e861bccd1e6fd5921e7b2578e40d0c5e7bdf82504

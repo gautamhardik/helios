@@ -1,0 +1,12 @@
+# deploy only the site and the files it links to
+/*
+!/Helios-Observatory.html
+!/vercel.json
+!/docs
+/docs/*
+!/docs/Helios-Report.pdf
+!/docs/Helios-Briefing.pdf
+!/results
+/results/*
+!/results/all_alerts.csv
+!/results/Helios.html

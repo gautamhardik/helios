@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0908">
+<title>Helios · Solar Wind Observatory</title>
+<meta name="description" content="Fifteen years of hourly solar wind, four detectors, and the geomagnetic storms that followed.">
+<link rel="stylesheet" href="style.css">
+<script src="logo.js"></script>
+</head>
+<body class="loading">
+<a class="skip" href="#wind">Skip to content</a>
+<noscript><p class="nojs">Helios needs JavaScript for its charts and detectors. The same results are in the report, docs/Helios-Report.pdf.</p></noscript>
+
+<div id="loader" aria-hidden="true">
+  <canvas class="loader-logo" data-logo="lg" width="150" height="150"></canvas>
+  <div class="loader-mark"><span>H</span><span>e</span><span>l</span><span>i</span><span>o</span><span>s</span></div>
+  <div class="loader-line"><i></i></div>
+  <div class="loader-note">Reading <b id="loader-n">0</b> hours of solar wind</div>
+</div>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+
+<header id="bar">
+  <a class="brand" href="#top" aria-label="Helios, back to top">
+    <canvas data-logo="sm" width="34" height="34" aria-hidden="true"></canvas>
+    <span>Helios</span>
+  </a>
+  <nav aria-label="Chapters">
+    <a href="#wind">The wind</a>
+    <a href="#detectors">Detectors</a>
+    <a href="#storm">Storm replay</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#explorer">Explorer</a>
+    <a href="#lab">Lab</a>
+    <a href="#limits">Stress tests</a>
+  </nav>
+  <a class="pill" href="../docs/Helios-Report.pdf" target="_blank" rel="noopener">Read the report <span class="arrow">↗</span></a>
+  <div id="progress"><i></i></div>
+</header>
+
+<aside id="rail" aria-hidden="true">
+  <a tabindex="-1" href="#top" data-i="0"><b>00</b><span>Sun</span></a>
+  <a tabindex="-1" href="#wind" data-i="1"><b>01</b><span>Wind</span></a>
+  <a tabindex="-1" href="#detectors" data-i="2"><b>02</b><span>Detectors</span></a>
+  <a tabindex="-1" href="#storm" data-i="3"><b>03</b><span>Storm</span></a>
+  <a tabindex="-1" href="#evidence" data-i="4"><b>04</b><span>Evidence</span></a>
+  <a tabindex="-1" href="#explorer" data-i="5"><b>05</b><span>Explorer</span></a>
+  <a tabindex="-1" href="#lab" data-i="6"><b>06</b><span>Lab</span></a>
+  <a tabindex="-1" href="#limits" data-i="7"><b>07</b><span>Tests</span></a>
+</aside>
+
+<main>
+
+<!-- 00 · hero -->
+<section id="top" class="hero" data-stage="0">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><i class="dot"></i>Space weather archive <em>/</em> 2010 – 2024</p>
+    <h1 class="display">
+      <span class="ln"><span>The wind</span></span>
+      <span class="ln"><span>from the <em>Sun</em></span></span>
+    </h1>
+    <p class="lede" data-reveal>Helios reads <b data-k="hours_total" data-f="int"></b> hours of solar wind, flags the unusual ones, and asks a plain question: did Earth’s magnetic field notice?</p>
+    <div class="cta" data-reveal>
+      <a class="btn solid" href="#wind"><span>Begin</span><i>↓</i></a>
+      <a class="btn" href="#explorer"><span>Open the explorer</span><i>→</i></a>
+    </div>
+  </div>
+  <div class="wrap"><p class="nogl">The 3D scene could not start on this device. Every chart, the explorer and the lab still work.</p></div>
+  <div class="hero-foot wrap" data-reveal>
+    <div class="fact"><b data-k="v2.storms" data-f="int" data-count></b><span>geomagnetic storms in the held-out years, 2021–2024</span></div>
+    <div class="fact"><b data-k="v2.B.hits" data-f="int" data-count></b><span>matched by a single unsupervised detector</span></div>
+    <div class="fact"><b data-k="v2.B.chance" data-f="d1" data-count></b><span>expected if its alerts fell at random times</span></div>
+    <div class="scrollcue"><span>Scroll</span><i></i></div>
+  </div>
+</section>
+
+<!-- 01 · the wind -->
+<section id="wind" class="chapter" data-stage="1">
+  <div class="wrap grid">
+    <div class="col-text">
+      <p class="eyebrow" data-reveal><b>01</b> The wind</p>
+      <h2 class="title"><span class="ln"><span>A stream that</span></span><span class="ln"><span><em>never</em> stops</span></span></h2>
+      <p class="body" data-reveal>The Sun sheds charged particles in every direction, all the time. The stream takes about four days to reach Earth and carries the Sun’s magnetic field with it. Most hours it is unremarkable. Some hours it is not.</p>
+      <p class="body dim" data-reveal>Helios follows five measurements, one value per hour, from NASA’s OMNI2 record.</p>
+    </div>
+    <div class="col-side">
+      <ul class="instruments">
+        <li data-reveal><span class="sym">V</span><div><b>Speed</b><i>How fast the plasma arrives</i></div><span class="val"><b data-k="median.V" data-f="int"></b> km/s</span></li>
+        <li data-reveal><span class="sym">n</span><div><b>Density</b><i>Protons per cubic centimetre</i></div><span class="val"><b data-k="median.N" data-f="d1"></b> cm⁻³</span></li>
+        <li data-reveal><span class="sym">T</span><div><b>Temperature</b><i>Cold plasma can mark an ejection</i></div><span class="val"><b data-k="median.T" data-f="kk"></b> kK</span></li>
+        <li data-reveal><span class="sym">|B|</span><div><b>Field strength</b><i>The magnetic field carried along</i></div><span class="val"><b data-k="median.B" data-f="d1"></b> nT</span></li>
+        <li data-reveal><span class="sym">B<sub>z</sub></span><div><b>North–south field</b><i>Southward opens Earth’s shield</i></div><span class="val">± nT</span></li>
+      </ul>
+      <p class="caption" data-reveal>Values are 2010–2015 medians. The scene is illustrative and not to scale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · detectors -->
+<section id="detectors" class="chapter" data-stage="2">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow" data-reveal><b>02</b> Detectors</p>
+        <h2 class="title"><span class="ln"><span>Four ways to call</span></span><span class="ln"><span>an hour <em>unusual</em></span></span></h2>
+      </div>
+      <p class="body" data-reveal>One statistical baseline and three machine-learning models. None of them ever sees a storm label, and the geomagnetic index never enters a detector. Each was trained on 2010–2015 and frozen before the test years.</p>
+    </div>
+    <div class="cards">
+      <article class="card" data-m="A" data-reveal>
+        <header><span class="tag">A</span><span class="kind">Statistics</span></header>
+        <h3>Rolling median</h3>
+        <p>Compares each hour with its own past week. Flags the largest deviation in any one measurement.</p>
+        <footer><span>5 inputs</span><span>168-hour window</span></footer>
+      </article>
+      <article class="card" data-m="B" data-reveal>
+        <header><span class="tag">B</span><span class="kind">Machine learning</span></header>
+        <h3>Isolation Forest</h3>
+        <p>Learns ordinary wind from six years of data, then scores how easily an hour separates from the rest.</p>
+        <footer><span>5 inputs</span><span>300 trees</span></footer>
+      </article>
+      <article class="card" data-m="C" data-reveal>
+        <header><span class="tag">C</span><span class="kind">Machine learning</span></header>
+        <h3>Forest + history</h3>
+        <p>Adds how each measurement changed over the last one and six hours, and how much it has been varying.</p>
+        <footer><span>20 inputs</span><span>300 trees</span></footer>
+      </article>
+      <article class="card" data-m="D" data-reveal>
+        <header><span class="tag">D</span><span class="kind">Machine learning</span></header>
+        <h3>Forest + physics</h3>
+        <p>Adds the southward field, an electric-field proxy and the pressure of the wind on Earth’s field.</p>
+        <footer><span>23 inputs</span><span>300 trees</span></footer>
+      </article>
+    </div>
+    <ol class="timeline" data-reveal>
+      <li><b>2010 – 2015</b><span>Training</span></li>
+      <li><b>2016 – 2017</b><span>Thresholds set</span></li>
+      <li><b>2018 – 2020</b><span>First test</span></li>
+      <li class="on"><b>2021 – 2024</b><span>Held-out test</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 03 · storm replay -->
+<section id="storm" class="chapter storm" data-stage="3">
+  <div class="wrap">
+    <div class="storm-copy">
+      <p class="eyebrow" data-reveal><b>03</b> Storm replay</p>
+      <h2 class="title"><span class="ln"><span id="storm-date">10 May 2024</span></span><span class="ln"><span><em id="storm-sub">the superstorm</em></span></span></h2>
+      <p class="body" data-reveal id="storm-story">A burst of fast, dense wind reached Earth on the afternoon of 10 May. All four detectors flagged it within the hour. Two hours later the magnetic field gave way.</p>
+      <label class="select" data-reveal>
+        <span>Storm</span>
+        <select id="storm-pick" aria-label="Choose a storm to replay"></select>
+      </label>
+    </div>
+    <div class="console" data-reveal>
+      <div class="console-top">
+        <button id="play" class="play" aria-label="Play storm replay"><svg viewBox="0 0 24 24" width="18" height="18"><path class="i-play" d="M7 4.5v15l12-7.5z" fill="currentColor"/><path class="i-pause" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg></button>
+        <div class="clock"><b id="clock-time">—</b><span id="clock-date">—</span></div>
+        <div class="lamps" aria-label="Detector alerts">
+          <span class="lamp" data-m="A"><i></i>A</span>
+          <span class="lamp" data-m="B"><i></i>B</span>
+          <span class="lamp" data-m="C"><i></i>C</span>
+          <span class="lamp" data-m="D"><i></i>D</span>
+        </div>
+        <div class="dst"><span>Dst</span><b id="dst-now">—</b><i>nT</i></div>
+      </div>
+      <div class="scrub"><canvas id="scrub" role="img" aria-label="Timeline of Dst and detector alerts around the selected storm. The readouts beside it give the values at the current hour."></canvas></div>
+      <div class="readouts">
+        <div><span>Speed</span><b id="r-v">—</b><i>km/s</i></div>
+        <div><span>Density</span><b id="r-n">—</b><i>cm⁻³</i></div>
+        <div><span>Field</span><b id="r-b">—</b><i>nT</i></div>
+        <div><span>B<sub>z</sub></span><b id="r-z">—</b><i>nT</i></div>
+        <div class="wide"><span>Status</span><b id="r-status">Quiet</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · evidence -->
+<section id="evidence" class="chapter evidence" data-stage="4" data-veil="0.8">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><b>04</b> Evidence <em>/</em> held-out years 2021 – 2024</p>
+    <div class="headline">
+      <div class="big" data-reveal>
+        <b data-k="v2.B.hits" data-f="int" data-count></b><span>of <i data-k="v2.storms" data-f="int"></i></span>
+      </div>
+      <div class="headline-copy">
+        <h2 class="title small"><span class="ln"><span>storms had an alert</span></span><span class="ln"><span>near their <em>onset</em></span></span></h2>
+        <p class="body" data-reveal>Detector B, the plain Isolation Forest, with thresholds fixed years earlier. Shift its alerts to random days and it matches <b data-k="v2.B.chance" data-f="d1"></b> on average, never more than <b data-k="v2.B.p95" data-f="int"></b> in 95% of 1,000 tries. In <b data-k="v2.B.early" data-f="int"></b> cases the alert came before the storm began.</p>
+      </div>
+    </div>
+
+    <div class="panels">
+      <figure class="panel span7" data-reveal>
+        <figcaption><b>Storms matched</b><span>each detector against chance</span></figcaption>
+        <div id="chart-hits" class="chart"></div>
+        <p class="legend"><i class="sw solid"></i>Observed<i class="sw hollow"></i>Random timing, mean<i class="sw tick"></i>95th percentile</p>
+      </figure>
+      <div class="panel span5 stack" data-reveal>
+        <div class="stat">
+          <b><span data-k="v2.B.lift" data-f="d1" data-count></span>×</b>
+          <p>A storm-level reading followed a B alert <span data-k="v2.B.after" data-f="pct"></span> of the time, against <span data-k="v2.base" data-f="pct"></span> for any 24 hours.</p>
+        </div>
+        <div class="stat">
+          <b><span data-k="v2.B.quiet_ratio" data-f="d1" data-count></span>×</b>
+          <p>Counting only alerts raised in quiet conditions that were followed by a new storm. For detector D, <span data-k="v2.D.quiet_ratio" data-f="d1"></span>×. <em>Added after scoring.</em></p>
+        </div>
+      </div>
+      <figure class="panel span5" data-reveal>
+        <figcaption><b>Statistics vs machine learning</b><span>gain over the rolling baseline, storms matched</span></figcaption>
+        <div id="chart-gain" class="chart"></div>
+        <p class="legend">Percentage points with 95% intervals. None includes zero.</p>
+      </figure>
+      <figure class="panel span7" data-reveal>
+        <figcaption><b>What the alerts were</b><span><i data-k="labelled" data-f="int"></i> of <i data-k="alerts_v2" data-f="int"></i> labelled</span></figcaption>
+        <div id="chart-kinds" class="chart"></div>
+        <p class="legend"><i class="sw solid"></i>Followed by a storm-level reading<i class="sw hollow"></i>Not. Inferred types are candidates.</p>
+      </figure>
+    </div>
+
+    <div class="compare" data-reveal>
+      <table>
+        <thead><tr><th></th><th>2018 – 2020<span>quiet Sun</span></th><th>2021 – 2024<span>active Sun, held out</span></th></tr></thead>
+        <tbody>
+          <tr><td>Storms matched by B</td><td><b data-k="v1.B.hits" data-f="int"></b> of <i data-k="v1.storms" data-f="int"></i></td><td><b data-k="v2.B.hits" data-f="int"></b> of <i data-k="v2.storms" data-f="int"></i></td></tr>
+          <tr><td>Expected by chance</td><td data-k="v1.B.chance" data-f="d1"></td><td data-k="v2.B.chance" data-f="d1"></td></tr>
+          <tr><td>Storm after an alert</td><td><b data-k="v1.B.after" data-f="pct"></b> vs <i data-k="v1.base" data-f="pct"></i></td><td><b data-k="v2.B.after" data-f="pct"></b> vs <i data-k="v2.base" data-f="pct"></i></td></tr>
+          <tr><td>Hours under alert</td><td data-k="v1.B.hours" data-f="int"></td><td data-k="v2.B.hours" data-f="int"></td></tr>
+          <tr><td>Catalogued ejections overlapped</td><td><b data-k="v1.B.icme" data-f="int"></b> of <i data-k="v1.icmes" data-f="int"></i></td><td><b data-k="v2.B.icme" data-f="int"></b> of <i data-k="v2.icmes" data-f="int"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · explorer -->
+<section id="explorer" class="chapter explorer" data-stage="5" data-veil="1">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow" data-reveal><b>05</b> Explorer</p>
+        <h2 class="title"><span class="ln"><span>Seven years,</span></span><span class="ln"><span>hour by <em>hour</em></span></span></h2>
+      </div>
+      <p class="body" data-reveal>Every hour from 2018 to 2024 beside every alert. Drag to move through time. Use the buttons or hold Ctrl and scroll to zoom. Pick a storm or an ejection to jump straight to it.</p>
+    </div>
+
+    <div class="tool" data-reveal>
+      <div class="tool-bar">
+        <div class="seg" role="group" aria-label="Threshold policy">
+          <button data-policy="0" class="on">Fixed</button><button data-policy="1">Adaptive</button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Detectors"></div>
+        <label class="select"><span>Storm</span><select id="x-storm"></select></label>
+        <label class="select"><span>Ejection</span><select id="x-icme"></select></label>
+        <div class="nav">
+          <button id="x-prev" aria-label="Earlier">←</button>
+          <button id="x-out" aria-label="Zoom out">−</button>
+          <button id="x-in" aria-label="Zoom in">+</button>
+          <button id="x-next" aria-label="Later">→</button>
+          <button id="x-all" class="text">All</button>
+        </div>
+      </div>
+      <div class="tool-read">
+        <b id="x-range">—</b>
+        <span id="x-hover">Hover the chart for values</span>
+      </div>
+      <div class="plot"><canvas id="plot" role="img" aria-label="Hourly speed, density, temperature, field strength, Bz and Dst with detector alerts for the selected period. The table below lists the alerts in view."></canvas></div>
+      <p class="caption">UTC. Grey bands are catalogued ejections. Coloured bars are detector alerts. The dotted line marks Dst −50 nT, the storm threshold. Dst from 2021 is provisional.</p>
+    </div>
+
+    <div class="tablewrap" data-reveal>
+      <div class="table-head">
+        <h3><span id="x-count">0</span> alerts in view</h3>
+        <button id="x-csv" class="btn small"><span>Export CSV</span><i>↓</i></button>
+      </div>
+      <div class="scroller">
+        <table id="x-table">
+          <thead><tr><th>Start · UTC</th><th>End</th><th></th><th>Type</th><th>Hours</th><th>Peak km/s</th><th>Peak cm⁻³</th><th>Peak |B|</th><th>Min B<sub>z</sub></th><th>Min Dst</th><th>Storm</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button id="x-more" class="more">Show more</button>
+    </div>
+  </div>
+</section>
+
+<!-- limits -->
+<section id="lab" class="chapter lab" data-stage="5" data-veil="1">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow" data-reveal><b>06</b> Lab <em>/</em> <em>runs in this page</em></p>
+        <h2 class="title"><span class="ln"><span>Don’t take our</span></span><span class="ln"><span>word. <em>Run it</em></span></span></h2>
+      </div>
+      <p class="body" data-reveal>The trained detectors are inside this page: the rolling-median rule and all three Isolation Forests, 900 trees in total. Nothing below is a recording. Every score is computed on your device as you watch.</p>
+    </div>
+
+    <article class="bench" id="bench-dial" data-reveal>
+      <header class="bench-head"><span>6.1</span><div><h3>Dial an hour</h3><p>Detector B looks at five numbers and asks how easily that hour separates from six years of ordinary wind. Move them and watch it decide.</p></div></header>
+      <div class="dial">
+        <div>
+          <div class="chips wrapchips" id="dial-presets"></div>
+          <div id="dial-sliders"></div>
+        </div>
+        <div class="dial-out" id="dial-box">
+          <div class="dial-top"><span>Forest score</span><b id="dial-score">0.000</b><em id="dial-verdict">No alert</em></div>
+          <div class="gauge"><i id="dial-fill"></i><u id="dial-quiet" title="A typical quiet hour"></u><s id="dial-mark"><span>alert threshold</span></s></div>
+          <p class="dial-path" id="dial-path"></p>
+          <p class="mini">What is pushing the score <span>each input swapped back to its usual value</span></p>
+          <ul class="why" id="dial-why"></ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="bench" id="bench-run" data-reveal>
+      <header class="bench-head"><span>6.2</span><div><h3>Reproduce the result</h3><p>Score all <b data-k="hours_view" data-f="int"></b> hours from 2018 to 2024 here, rebuild every alert, and compare them with the tables the Python notebooks produced.</p></div>
+        <button class="btn solid small" id="run-go">Run the detectors <i>→</i></button></header>
+      <div class="runbar" id="run-bar"><i></i></div>
+      <p class="run-note" id="run-note">Not run yet. Takes a few seconds.</p>
+      <div class="scroller reveal-done"><table class="lab-table" id="run-table">
+        <thead><tr><th>Check</th><th>This browser</th><th>Python</th><th>Result</th></tr></thead><tbody></tbody>
+      </table></div>
+      <div class="reveal-done">
+        <div class="tool-read"><label class="select">Storm <select id="trace-pick" aria-label="Storm to inspect"></select></label><span id="trace-hover">Hover to read the scores this page just computed</span></div>
+        <div class="trace"><canvas id="trace" aria-label="Detector scores around the chosen storm"></canvas></div>
+        <p class="caption">Shaded hours are at or above the frozen threshold (dotted). Detector A scores an hour by its largest deviation from the previous week. Detector B never sees the past, only the five current values. C adds how each value changed over the last one and six hours; D adds three physics terms.</p>
+      </div>
+    </article>
+
+    <article class="bench locked" id="bench-thr" data-reveal>
+      <header class="bench-head"><span>6.3</span><div><h3>Move the threshold</h3><p>The alert threshold was fixed on 2016–2017 and never touched again. Slide it to see what a stricter or looser detector would have done in the held-out years.</p></div>
+        <div class="seg" id="thr-seg" role="group" aria-label="Detector"><button data-m="A">A</button><button data-m="B" class="on">B</button><button data-m="C">C</button><button data-m="D">D</button></div></header>
+      <div class="thr">
+        <div>
+          <label class="slider wide"><span>Stricter</span><input type="range" id="thr-slider" min="0" max="1000" step="1" value="500" aria-label="Alert threshold"><span>Looser</span></label>
+          <p class="thr-state" id="thr-state"></p>
+          <div class="kpis">
+            <div><b><span id="thr-hits">–</span><small> of <span id="thr-of">93</span></small></b><span>storms matched</span></div>
+            <div><b id="thr-chance">–</b><span>expected by chance</span></div>
+            <div><b id="thr-early">–</b><span>alerted before onset</span></div>
+            <div><b id="thr-lead">–</b><span>median lead</span></div>
+            <div><b id="thr-alerts">–</b><span>alerts per month</span></div>
+            <div><b id="thr-hours">–</b><span>hours under alert</span></div>
+          </div>
+          <p class="caption">Threshold <b id="thr-value">–</b>. Chance is a 200-shuffle estimate made here; the report uses 1,000. <button class="linkbtn" id="thr-reset">Back to the frozen setting</button></p>
+        </div>
+        <div class="chart" id="thr-curve"></div>
+      </div>
+      <div class="lock"><p>Needs the scores from 6.2.</p><button class="btn small" data-run>Run the detectors <i>→</i></button></div>
+    </article>
+
+    <article class="bench" id="bench-own" data-reveal>
+      <header class="bench-head"><span>6.4</span><div><h3>Score your own data</h3><p>Give it any hourly solar-wind file. The frozen detectors score it on this device, with no upload and no server.</p></div></header>
+      <div class="own">
+        <label class="drop" id="own-drop"><input type="file" id="own-file" accept=".csv,.txt,.tsv,text/csv" hidden>
+          <b>Drop a CSV here, or choose a file</b>
+          <span>Columns: <code>utc</code>, <code>speed_kms</code>, <code>density_cm3</code>, <code>temperature_K</code>, <code>field_nT</code>, <code>bz_gsm_nT</code>. One row per hour, at least eight days.</span></label>
+        <div class="own-side">
+          <button class="btn small" id="own-sample">Try the sample <i>→</i></button>
+          <button class="btn small" id="own-template">Download sample CSV <i>↓</i></button>
+        </div>
+      </div>
+      <div class="scan" id="own-scan" hidden><canvas id="own-scan-c" aria-label="Scoring progress"></canvas><div class="scan-read"><span class="scan-dot"></span><b id="scan-pct">0%</b><span id="scan-date"></span><span class="scan-counts" id="scan-counts"></span></div></div>
+      <p class="run-note" id="own-msg">No file scored yet.</p>
+      <div id="own-out" hidden>
+        <div class="kpis five">
+          <div><b id="own-a">0</b><span>detector A alerts</span></div>
+          <div><b id="own-b">0</b><span>detector B alerts</span></div>
+          <div><b id="own-c">0</b><span>detector C alerts</span></div>
+          <div><b id="own-d">0</b><span>detector D alerts</span></div>
+          <div><b id="own-e">0%</b><span>of hours could be scored</span></div>
+        </div>
+        <p class="caption" id="own-note"></p>
+        <div class="tool-read"><b class="mini-title">Scores for your file</b><span id="own-hover">Hover to read values. Click a row below to jump to it.</span></div>
+        <div class="trace short"><canvas id="own-trace" aria-label="Detector scores for the supplied file"></canvas></div>
+        <div class="scroller"><table class="lab-table" id="own-table">
+          <thead><tr><th>Start · UTC</th><th>End</th><th>Detector</th><th>Hours</th><th>Peak score</th></tr></thead><tbody></tbody>
+        </table></div>
+        <p class="caption"><span id="own-more"></span> <button class="linkbtn" id="own-csv">Download these alerts as CSV</button></p>
+      </div>
+    </article>
+
+    <article class="bench" id="bench-cmd" data-reveal>
+      <header class="bench-head"><span>6.5</span><div><h3>Rebuild it on your machine</h3><p>The page above re-runs the four detectors. The project folder re-runs everything, from the raw NASA and Kyoto files to the report, and checks the outputs byte for byte.</p></div></header>
+      <ol class="cmds">
+        <li><div><b>Install</b><span>Python 3.13 with the pinned packages.</span></div><div class="cmd"><code>pip install -r requirements.txt</code><button>Copy</button></div></li>
+        <li><div><b>Check the inputs</b><span>Source files, time grid, protocol and sealed scores against their recorded checksums. Standard library only.</span></div><div class="cmd"><code>python verify.py</code><button>Copy</button></div></li>
+        <li><div><b>Test the rules</b><span>Boundary cases and a reconstruction of every fixed and adaptive alert interval.</span></div><div class="cmd"><code>python test_protocol.py</code><button>Copy</button></div></li>
+        <li><div><b>Rebuild everything, twice</b><span>Runs notebooks 01–06 in two clean folders, retrains every forest, and requires all 38 output tables to match the supplied ones byte for byte.</span></div><div class="cmd"><code>python reproduce.py --refit</code><button>Copy</button></div></li>
+        <li><div><b>Check this page</b><span>Re-exports the three forests and compares these in-browser detectors with the Python scores hour by hour.</span></div><div class="cmd"><code>python observatory/export_model.py ref.json &amp;&amp; node observatory/test_engine.js ref.json</code><button>Copy</button></div></li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+<section id="limits" class="chapter limits" data-stage="5" data-veil="0.9">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow" data-reveal><b>07</b> Stress tests</p>
+        <h2 class="title"><span class="ln"><span>Six ways we tried</span></span><span class="ln"><span>to <em>break it</em></span></span></h2>
+      </div>
+      <p class="body" data-reveal>We wrote down everything that could undermine the result, then tested each one after scoring, without touching the frozen numbers. The result held on data it had never seen and against a stricter chance test. Where a test came out weaker, that is shown too.</p>
+    </div>
+    <ol class="notes">
+      <li data-reveal><span class="tag ok">Holds</span><b>Does it work on data it never saw?</b><p>On January 2025 to November 2026, which did not exist when the rules were fixed, B matched <strong data-k="rb.blind_hits" data-f="int"></strong> of <strong data-k="rb.blind_storms" data-f="int"></strong> storms. Chance gives <strong data-k="rb.blind_chance" data-f="d1"></strong> and never more than <strong data-k="rb.blind_max" data-f="int"></strong>.</p><p class="fine">It raised twice as many alerts as planned. No outside timestamp records when the rules were fixed.</p></li>
+      <li data-reveal><span class="tag ok">Holds</span><b>Is it just clustering?</b><p>A stricter chance test that moves alerts only 3 to 15 days gives <strong data-k="rb.local_mean" data-f="d1"></strong>, never above <strong data-k="rb.local_max" data-f="int"></strong> in 1,000 tries, against 58 observed. Counting clustered storms once, B matched <strong data-k="rb.groups_hit" data-f="int"></strong> of <strong data-k="rb.groups" data-f="int"></strong>.</p></li>
+      <li data-reveal><span class="tag ok">Holds</span><b>What if Dst is revised?</b><p>Against Kp, a second storm index, B matched <strong data-k="rb.kp_hits" data-f="int"></strong> of <strong data-k="rb.kp_storms" data-f="int"></strong> storms where chance gives <strong data-k="rb.kp_chance" data-f="d1"></strong>.</p><p class="fine">Kyoto’s Dst after 2020 is still provisional (looked up 16 December 2026).</p></li>
+      <li data-reveal><span class="tag ok">Explained</span><b>Why are ejections missed?</b><p>Of the <strong data-k="rb.ej_storm" data-f="int"></strong> ejections that were followed by a storm, B caught <strong data-k="rb.ej_storm_hit" data-f="int"></strong>. The missed ones were weaker: median peak field <strong data-k="rb.ej_field_miss" data-f="d1"></strong> nT against <strong data-k="rb.ej_field_hit" data-f="d1"></strong>.</p><p class="fine">B overlapped <span data-k="v2.B.icme" data-f="int"></span> of all <span data-k="v2.icmes" data-f="int"></span> catalogued ejections.</p></li>
+      <li data-reveal><span class="tag part">Partly confirmed</span><b>Are the shock labels real?</b><p>Harvard’s Wind shock list confirms <strong data-k="rb.shock_ok" data-f="int"></strong> of the <strong data-k="rb.shock_n" data-f="int"></strong> shock-labelled alerts.</p><p class="fine">That list is incomplete, so the rest are unconfirmed, not wrong. <span data-k="unlabelled_pct"></span> of held-out alerts carry no label at all.</p></li>
+      <li data-reveal><span class="tag weak">Weaker than on paper</span><b>What if the data arrive late?</b><p>With every alert two hours late, B still matches <strong data-k="rb.late2_hits" data-f="int"></strong> of 93 storms, but warns ahead of only <strong data-k="rb.late2" data-f="int"></strong>, down from 50. At one hour it is <strong data-k="rb.late1" data-f="int"></strong>, at three <strong data-k="rb.late3" data-f="int"></strong>.</p><p class="fine">Helios is a retrospective screen, not a forecast.</p></li>
+    </ol>
+    <figure class="blind" data-reveal>
+      <figcaption><b>The blind run</b><span>January 2025 to November 2026. These measurements did not exist when the rules were fixed.</span></figcaption>
+      <div class="blind-grid">
+        <div id="blind-bars" role="img" aria-label="Storms matched by each detector in the blind run, against the number expected by chance."></div>
+        <div>
+          <div id="blind-strip" role="img" aria-label="Each storm of the blind run in time order, marked as matched or missed by detector B."></div>
+          <p class="blind-key"><i class="hit"></i>matched by B<i class="miss"></i>missed<span>Bar length is storm depth. Dst is provisional.</span></p>
+        </div>
+      </div>
+    </figure>
+    <figure class="blind" data-reveal>
+      <figcaption><b>Why an Isolation Forest</b><span>Seven detectors cut to the same 825 hours of alert in 2021–2024. Storms matched, of 93.</span></figcaption>
+      <div id="model-bars" class="model-bars" role="img" aria-label="Storms matched by seven detectors at equal alert hours."></div>
+      <p class="blind-key"><span style="margin-left:0">With thresholds fixed in advance the Mahalanobis distance matched 63 storms to B’s 58, but it flagged 1,313 hours against 825. Equal hours need a threshold chosen on the test years, so this view is descriptive. Added after scoring.</span></p>
+    </figure>
+    <p class="caption" data-reveal>All six tests were written after the results were scored and are labelled that way in the report. Scripts and tables are in the project’s robustness folder.</p>
+  </div>
+</section>
+
+</main>
+
+<footer id="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-mark"><canvas data-logo="lg" width="180" height="180" aria-hidden="true"></canvas>Helios</div>
+      <div class="foot-links">
+        <a href="../docs/Helios-Report.pdf" target="_blank" rel="noopener">Report <i>↗</i></a>
+        <a href="../docs/Helios-Briefing.pdf" target="_blank" rel="noopener">Slides <i>↗</i></a>
+        <a href="../results/all_alerts.csv" download>All <span data-k="catalogue" data-f="int"></span> alerts <i>↓</i></a>
+        <a href="#top">Back to the Sun <i>↑</i></a>
+      </div>
+    </div>
+    <div class="foot-grid">
+      <div><b>Data</b><p>NASA OMNI2 hourly solar wind. WDC Kyoto Dst index. Richardson–Cane near-Earth ICME catalogue. HELIO4CAST SIRCAT high-speed streams.</p></div>
+      <div><b>Method</b><p>Models trained on 2010–2015. Thresholds set on 2016–2017. Every result on this page is read from the project’s result tables and can be rebuilt from the included code.</p></div>
+      <div><b>Colophon</b><p>Set in Instrument Serif and DM Sans. Scene drawn with three.js. The Sun, wind and Earth are illustrations and not to scale.</p></div>
+    </div>
+    <p class="fine">IIT Roorkee · Science · Winter 2026</p>
+  </div>
+</footer>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script src="assets/three.js"></script>
+<script src="data.js"></script>
+<script src="scene.js"></script>
+<script src="model.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

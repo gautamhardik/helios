@@ -1,0 +1,8 @@
+model,name,frozen,storms,hits,before_onset,before_onset_2h_late,null_mean,null_p95,excess,alerts,alerts_per_month,alert_hours,hits_per_100_alert_hours,hits_at_825_hours,null_at_825_hours,alerts_at_825_hours
+A,Rolling median (statistics),True,93,42,37,34,10.249,16,31.751,176,3.66667,734,5.72207,45,11.247,193
+B,Isolation Forest,True,93,58,50,34,12.867,19,45.133,214,4.45833,825,7.0303,58,12.867,214
+C,Isolation Forest + history,True,93,54,45,36,12.21,18,41.79,209,4.35417,729,7.40741,55,12.84,223
+D,Isolation Forest + physics,True,93,60,54,42,12.401,18,47.599,203,4.22917,741,8.09717,64,14.519,242
+M,Robust Mahalanobis (statistics),False,93,63,60,46,15.164,21,47.836,262,5.45833,1313,4.79817,49,10.15,164
+L,Local Outlier Factor,False,93,39,29,24,23.372,30,15.628,457,9.52083,1091,3.5747,32,17.086,349
+S,One-Class SVM,False,93,51,40,28,18.044,25,32.956,322,6.70833,1246,4.0931,41,11.275,192

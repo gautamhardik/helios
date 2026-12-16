@@ -1,0 +1,9 @@
+Third-party material in this folder
+
+three.js (assets/three.js) - MIT License, Copyright 2010-2023 Three.js Authors.
+DM Sans (assets/sans.woff2) - SIL Open Font License 1.1, Copyright The DM Sans Project Authors.
+Instrument Serif (assets/serif.woff2, assets/serif-italic.woff2) - SIL Open Font License 1.1, Copyright The Instrument Serif Project Authors.
+Simplex noise GLSL (in scene.js) - MIT License, Copyright 2011 Ashima Arts (Ian McEwan).
+
+Everything else here (index.html, style.css, app.js, scene.js, build.py) belongs to the Helios project.
+The Sun, solar wind and Earth are procedural illustrations; no imagery is used.

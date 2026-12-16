@@ -1,0 +1,4 @@
+split,rule_hours,rule_hours_with_catalogue_shock,precision,catalogue_fast_forward,catalogue_found_by_rule,recall
+v1,3,3,1,19,3,0.1579
+v2,52,26,0.5,48,24,0.5
+all,55,29,0.5273,67,27,0.403

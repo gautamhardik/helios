@@ -1,0 +1,4 @@
+label,total,predicted,reference,both,precision,recall
+ICME-like,384,20,54,16,0.8,0.296296296296
+high-speed stream,384,97,295,83,0.855670103093,0.281355932203
+SIR/CIR or stream,384,241,295,217,0.900414937759,0.735593220339

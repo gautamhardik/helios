@@ -1,0 +1,25 @@
+split,policy,type,alerts,geo,minimum
+v1,adaptive,ICME-like,1,0,-41
+v1,adaptive,SIR/CIR,117,39,-94
+v1,adaptive,catalogued ICME,24,12,-176
+v1,adaptive,high-speed stream,89,25,-81
+v1,adaptive,shock,9,0,-31
+v1,adaptive,unclassified,181,22,-78
+v1,fixed,ICME-like,1,0,-41
+v1,fixed,SIR/CIR,85,32,-94
+v1,fixed,catalogued ICME,16,10,-176
+v1,fixed,high-speed stream,33,11,-81
+v1,fixed,shock,3,0,-16
+v1,fixed,unclassified,63,9,-94
+v2,adaptive,ICME-like,8,1,-51
+v2,adaptive,SIR/CIR,206,80,-213
+v2,adaptive,catalogued ICME,151,105,-406
+v2,adaptive,high-speed stream,128,36,-115
+v2,adaptive,shock,58,37,-333
+v2,adaptive,unclassified,277,66,-163
+v2,fixed,ICME-like,5,4,-110
+v2,fixed,SIR/CIR,197,82,-213
+v2,fixed,catalogued ICME,181,127,-406
+v2,fixed,high-speed stream,110,37,-115
+v2,fixed,shock,60,39,-212
+v2,fixed,unclassified,249,93,-163
