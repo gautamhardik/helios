@@ -1,57 +1,54 @@
-<div align="center">
+<p align="center">
+  <a href="https://helios-nine-chi.vercel.app"><img src="docs/media/title.svg" alt="Helios: the wind from the Sun. Solar wind alerts and geomagnetic storms, 2010 to 2024" width="100%"></a>
+</p>
 
-<a href="https://helios-nine-chi.vercel.app"><img src="docs/media/hero.jpg" alt="Helios: The wind from the Sun" width="100%"></a>
+<p align="center">
+  <a href="https://helios-nine-chi.vercel.app"><img src="https://img.shields.io/badge/Live_site-helios--nine--chi.vercel.app-e2643a?style=for-the-badge&labelColor=0a0908&logo=vercel&logoColor=white" alt="Live site"></a>
+  <a href="docs/reproduction.csv"><img src="https://img.shields.io/badge/Reproduced-38_of_38_outputs-8fa58a?style=for-the-badge&labelColor=0a0908" alt="Reproduced: 38 of 38 outputs identical"></a>
+  <a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.13.9-7f95b2?style=for-the-badge&labelColor=0a0908&logo=python&logoColor=white" alt="Python 3.13.9"></a>
+  <a href="Helios-Observatory.html"><img src="https://img.shields.io/badge/Site-one_offline_file-c9a36a?style=for-the-badge&labelColor=0a0908&logo=threedotjs&logoColor=white" alt="Site: one offline file"></a>
+</p>
 
-# Helios
+<p align="center">
+  <a href="docs/Helios-Report.pdf"><b>Report</b></a> &nbsp;·&nbsp;
+  <a href="docs/Helios-Briefing.pdf"><b>Briefing slides</b></a> &nbsp;·&nbsp;
+  <a href="docs/Live-Demo.md"><b>Three-minute demo</b></a> &nbsp;·&nbsp;
+  <a href="results/storm_summary.csv"><b>Storm results</b></a> &nbsp;·&nbsp;
+  <a href="results/all_alerts.csv"><b>All alerts</b></a>
+  <br><sub>IIT Roorkee · Science · Winter 2026</sub>
+</p>
 
-**Solar wind alerts and geomagnetic storms, 2010–2024**
+<br>
 
-Helios reads 131,496 hours of solar wind, flags the unusual ones with four detectors,<br>and asks a plain question: did Earth's magnetic field notice?
+<img src="docs/media/stats.svg" alt="58 of 93 storms matched near onset; 12.9 expected by chance; 50 before onset; 3 h median lead" width="100%">
 
-[**Open the live site →**](https://helios-nine-chi.vercel.app)
+> [!IMPORTANT]
+> **Detector B matched 58 of 93 storms in 2021–2024. Randomly shifting its alerts produced 12.9 matches on average, with a 95th percentile of 19.** Of the 58 matches, 50 started before onset. Median lead across matches was three hours. Thresholds were fixed on 2016–2017 data and not changed afterwards. Kyoto Dst is provisional for v2, so counts may change.
 
-[Report (19 pages)](docs/Helios-Report.pdf) · [Briefing slides (14)](docs/Helios-Briefing.pdf) · [Three-minute demo](docs/Live-Demo.md) · [Storm results](results/storm_summary.csv) · [All alerts](results/all_alerts.csv)
+> [!WARNING]
+> Two results weaken the headline, and both are reported in full below: with a two-hour data delivery delay, B warns ahead of 34 storms instead of 50, and in a blind run on 2025–2026 data it raised 8.1 alerts a month against 4 planned.
 
-<sub>IIT Roorkee · Science · Winter 2026</sub>
+<p align="center">
+  <a href="#site"><img src="https://img.shields.io/badge/01-The_site-e2643a?style=flat-square&labelColor=0a0908" alt="01 The site"></a>
+  <a href="#start"><img src="https://img.shields.io/badge/02-Quick_start-efc7a0?style=flat-square&labelColor=0a0908" alt="02 Quick start"></a>
+  <a href="#how"><img src="https://img.shields.io/badge/03-How_it_works-c9a36a?style=flat-square&labelColor=0a0908" alt="03 How it works"></a>
+  <a href="#results"><img src="https://img.shields.io/badge/04-Results-e2643a?style=flat-square&labelColor=0a0908" alt="04 Results"></a>
+  <a href="#stress"><img src="https://img.shields.io/badge/05-Stress_tests-8fa58a?style=flat-square&labelColor=0a0908" alt="05 Stress tests"></a>
+  <a href="#repro"><img src="https://img.shields.io/badge/06-Reproduction-7f95b2?style=flat-square&labelColor=0a0908" alt="06 Reproduction"></a>
+  <a href="#outputs"><img src="https://img.shields.io/badge/07-Outputs-efc7a0?style=flat-square&labelColor=0a0908" alt="07 Reading the outputs"></a>
+  <a href="#layout"><img src="https://img.shields.io/badge/08-Layout-c9a36a?style=flat-square&labelColor=0a0908" alt="08 Repository layout"></a>
+  <a href="#credits"><img src="https://img.shields.io/badge/09-Credits-8fa58a?style=flat-square&labelColor=0a0908" alt="09 Data and credits"></a>
+</p>
 
-</div>
-
----
-
-## The result in one paragraph
-
-**Detector B matched 58 of 93 storms in 2021–2024. Randomly shifting its alerts produced 12.9 matches on average, with a 95th percentile of 19.** Of the 58 matches, 50 started before onset. Median lead across matches was three hours. Thresholds were fixed on 2016–2017 data and not changed afterwards. Kyoto Dst is provisional for v2, so counts may change.
-
-| | |
-|:---:|:---:|
-| **58 of 93** storms in the held-out years had a detector B alert near onset | **12.9** matches expected by chance (95th percentile 19) |
-| **50** of those alerts started before the storm began | **3 h** median lead across matches |
-
-Two results weaken the headline, and both are reported in full below: with a two-hour data delivery delay, B warns ahead of 34 storms instead of 50, and in a blind run on 2025–2026 data it raised 8.1 alerts a month against 4 planned.
-
-## Contents
-
-- [The interactive site](#the-interactive-site)
-- [Quick start](#quick-start)
-- [How it works](#how-it-works)
-- [Results](#results)
-- [After-the-fact checks](#after-the-fact-checks)
-- [Reproduction](#reproduction)
-- [Reading the outputs](#reading-the-outputs)
-- [Repository layout](#repository-layout)
-- [Data, provenance and credits](#data-provenance-and-credits)
-
-## The interactive site
+<a id="site"></a>
+<br>
+<img src="docs/media/h-site.svg" alt="The interactive site" width="100%">
 
 **[helios-nine-chi.vercel.app](https://helios-nine-chi.vercel.app)** is the project's main app. It is also in this repository as one file, [Helios-Observatory.html](Helios-Observatory.html), which works offline with no server.
 
-
-
 https://github.com/user-attachments/assets/3512ac0f-3d0b-4606-9181-1c2ab40c1111
 
-
-
-
+<p align="center"><sub>The launch video: 2 min 34 s of the site, with the music it plays.</sub></p>
 
 | | |
 |:---:|:---:|
@@ -62,11 +59,14 @@ https://github.com/user-attachments/assets/3512ac0f-3d0b-4606-9181-1c2ab40c1111
 | <img src="docs/media/threshold.jpg" alt="Lab: move the threshold"> | <img src="docs/media/stress.jpg" alt="Stress tests chapter"> |
 | **Lab · Move the threshold.** See what a stricter or looser detector would have caught, and what it would have cost. | **Stress tests.** Six ways the result could fail, each tested after scoring. |
 
-**Nothing in the Lab is a recording.** The trained detectors (the rolling-median rule and three Isolation Forests, 900 trees in total) run inside the page. Pressing *Run the detectors* rescores all 61,368 hours of 2018–2024 in the browser and rebuilds every fixed-threshold alert interval in [`results/all_alerts.csv`](results/all_alerts.csv). The Lab also scores any hourly solar-wind CSV you give it, on your device, with no upload.
+> [!NOTE]
+> **Nothing in the Lab is a recording.** The trained detectors (the rolling-median rule and three Isolation Forests, 900 trees in total) run inside the page. Pressing *Run the detectors* rescores all 61,368 hours of 2018–2024 in the browser and rebuilds every fixed-threshold alert interval in [`results/all_alerts.csv`](results/all_alerts.csv). The Lab also scores any hourly solar-wind CSV you give it, on your device, with no upload.
 
 The page has a slowly turning 3D Sun and Earth (drag either to rotate it) and quiet background music, which is on by default and can be switched off in the header. Source, build and the engine test are in [observatory/](observatory/README.md); `results/Helios.html` is the plain explorer that notebook 06 builds and that `reproduce.py` checks byte for byte.
 
-## Quick start
+<a id="start"></a>
+<br>
+<img src="docs/media/h-start.svg" alt="Quick start" width="100%">
 
 ```bash
 # 1 · See it: open the live site, or open the single file locally
@@ -81,19 +81,16 @@ pip install -r requirements.txt
 python reproduce.py
 ```
 
-Python 3.13.9 with the [pinned packages](requirements.txt). Details are under [Reproduction](#reproduction).
+> [!TIP]
+> Python 3.13.9 with the [pinned packages](requirements.txt). The first two checks need only the standard library. Details are under [Reproduction](#repro).
 
-## How it works
+<a id="how"></a>
+<br>
+<img src="docs/media/h-how.svg" alt="How it works" width="100%">
 
-```
-NASA OMNI2 hourly solar wind ──► five channels: speed, density, temperature, |B|, Bz
-                                    │
-             four detectors ◄───────┘   thresholds fixed on 2016–2017, then frozen
-   A · rolling median rule   B · Isolation Forest   C · + history   D · + physical proxies
-                                    │
-                    alerts ─────────┴──► compared with Kyoto Dst storms (≤ −50 nT)
-                                         and catalogued solar ejections (ICMEs)
-```
+<img src="docs/media/pipeline.svg" alt="Solar wind, four detectors, alerts, storms" width="100%">
+
+<img src="docs/media/detectors.svg" alt="Detectors A to D and the storms each matched in 2021 to 2024" width="100%">
 
 Dst never enters the wind predictors. Each detector looks only at the solar wind. A storm counts as matched when an alert starts within 24 hours before to 6 hours after onset. Chance is measured by shifting the same alerts to random days 1,000 times.
 
@@ -101,14 +98,16 @@ Dst never enters the wind predictors. Each detector looks only at the solar wind
 
 The original v1 ICME experiment used 2010–2015 for training, 2016–2017 for calibration and 2018–2020 for testing. The storm question developed after v1. The v2 lock specifies the primary fixed B detector, comparators, timing and attribution rules before scoring 2021–2024. The May 2024 storm was known when the period was chosen. This is a local holdout, with no external preregistration.
 
-## Results
+<a id="results"></a>
+<br>
+<img src="docs/media/h-results.svg" alt="Results" width="100%">
 
 | Fixed method | v1 storm hits | v2 storm hits | v2 starts before onset | v2 median lead | v2 ICME hits |
 |---|---:|---:|---:|---:|---:|
-| A · rolling MAD | 9/21 | 42/93 | 37 | 5.5 h | 25/83 |
-| **B · five channels** | **8/21** | **58/93** | **50** | **3 h** | **35/83** |
-| C · adds history | 9/21 | 54/93 | 45 | 4 h | 25/83 |
-| D · adds physical proxies | 9/21 | 60/93 | 54 | 4 h | 31/83 |
+| <img src="https://img.shields.io/badge/A-c9a36a?style=flat-square" alt="A"> rolling MAD | 9/21 | 42/93 | 37 | 5.5 h | 25/83 |
+| <img src="https://img.shields.io/badge/B-e2643a?style=flat-square" alt="B"> **five channels** | **8/21** | **58/93** | **50** | **3 h** | **35/83** |
+| <img src="https://img.shields.io/badge/C-8fa58a?style=flat-square" alt="C"> adds history | 9/21 | 54/93 | 45 | 4 h | 25/83 |
+| <img src="https://img.shields.io/badge/D-7f95b2?style=flat-square" alt="D"> adds physical proxies | 9/21 | 60/93 | 54 | 4 h | 31/83 |
 
 The primary v1 B forest recovered 10/22 validation ICMEs and 3/19 test ICMEs. The four fixed methods recovered six distinct v1 ejecta and missed the disturbance onset hour in every case. The [original protocol](docs/protocol.json) and [v2 lock](docs/protocol_v2.json) separate historical and new decisions.
 
@@ -125,10 +124,10 @@ The adaptive comparison selected trailing quantiles solely on 2014–2017 folds.
 
 | Fixed detector | v1 after vs random hour | v2 after vs random hour |
 |---|---|---|
-| A | 18.1% vs 2.4% (7.5×) | 36.4% vs 9.9% (3.7×) |
-| B | 44.8% vs 2.4% (18.6×) | 46.0% vs 9.9% (4.6×) |
-| C | 34.1% vs 2.4% (14.1×) | 43.8% vs 9.9% (4.4×) |
-| D | 35.6% vs 2.4% (14.8×) | 51.5% vs 9.9% (5.2×) |
+| <img src="https://img.shields.io/badge/A-c9a36a?style=flat-square" alt="A"> | 18.1% vs 2.4% (7.5×) | 36.4% vs 9.9% (3.7×) |
+| <img src="https://img.shields.io/badge/B-e2643a?style=flat-square" alt="B"> | 44.8% vs 2.4% (18.6×) | 46.0% vs 9.9% (4.6×) |
+| <img src="https://img.shields.io/badge/C-8fa58a?style=flat-square" alt="C"> | 34.1% vs 2.4% (14.1×) | 43.8% vs 9.9% (4.4×) |
+| <img src="https://img.shields.io/badge/D-7f95b2?style=flat-square" alt="D"> | 35.6% vs 2.4% (14.8×) | 51.5% vs 9.9% (5.2×) |
 
 The random-hour rate averages every eligible 24-hour window. The post-alert rate uses complete 24-hour windows starting at alert end. Background activity rose about fourfold. A storm can already be underway.
 
@@ -142,25 +141,30 @@ The [paired bootstrap](results/paired_v2.csv) resamples 48 onset months 5,000 ti
 
 In the v2 fixed run, 553 of 802 alerts received a catalogue or candidate label. The remaining 249 (31%) were unclassified. All 60 shock candidates are unverified. The [validation table](results/structure_checks.csv) compares candidate calls with reference overlaps before catalogue override.
 
-## After-the-fact checks
+<a id="stress"></a>
+<br>
+<img src="docs/media/h-stress.svg" alt="After-the-fact checks" width="100%">
 
 Six stated limits were tested after the frozen results were examined. These checks read the saved alerts and change no rule or threshold. They are not part of the v2 lock. Scripts, tables and a full write-up are in [robustness/](robustness/README.md); `python robustness/test_robustness.py` re-runs them and requires identical tables; report page 17 summarises them.
 
-| Limit | Check | Result for detector B |
-|---|---|---|
-| Not a forecast | Issue every alert 1, 2, 3 hours late | Before onset 45, 34, 28 of 93 storms (50 on paper) |
-| Provisional Dst | Kp of 5 or more instead of Dst | 74 of 109 storms matched; chance 15.0 |
-| Local lock | Blind run, 1 January 2025 to 20 November 2026 | 38 of 60 storms; chance 12.1, at most 27 in 1,000 |
-| Candidate labels | CfA Wind shock list | 26 of 60 shock-labelled alerts confirmed; the list is incomplete |
-| Alerts cluster | Shift alerts only 3 to 15 days | Chance 11.9, at most 22, against 58 observed |
-| Ejections are harder | Ejections followed by a storm | 24 of 40 caught; missed ones had weaker fields |
-| Model choice | Three other model families on the same test | At equal alert hours B matched 58 storms; Mahalanobis 49, One-Class SVM 41, Local Outlier Factor 32 |
+| Limit | Verdict | Check | Result for detector B |
+|---|:---:|---|---|
+| Not a forecast | <img src="https://img.shields.io/badge/Weaker-e2643a?style=flat-square" alt="Weaker"> | Issue every alert 1, 2, 3 hours late | Before onset 45, 34, 28 of 93 storms (50 on paper) |
+| Provisional Dst | <img src="https://img.shields.io/badge/Holds-8fa58a?style=flat-square" alt="Holds"> | Kp of 5 or more instead of Dst | 74 of 109 storms matched; chance 15.0 |
+| Local lock | <img src="https://img.shields.io/badge/Holds-8fa58a?style=flat-square" alt="Holds"> | Blind run, 1 January 2025 to 20 November 2026 | 38 of 60 storms; chance 12.1, at most 27 in 1,000 |
+| Candidate labels | <img src="https://img.shields.io/badge/Partly_confirmed-c9a36a?style=flat-square" alt="Partly confirmed"> | CfA Wind shock list | 26 of 60 shock-labelled alerts confirmed; the list is incomplete |
+| Alerts cluster | <img src="https://img.shields.io/badge/Holds-8fa58a?style=flat-square" alt="Holds"> | Shift alerts only 3 to 15 days | Chance 11.9, at most 22, against 58 observed |
+| Ejections are harder | <img src="https://img.shields.io/badge/Explained-7f95b2?style=flat-square" alt="Explained"> | Ejections followed by a storm | 24 of 40 caught; missed ones had weaker fields |
+| Model choice | <img src="https://img.shields.io/badge/Compared-7f95b2?style=flat-square" alt="Compared"> | Three other model families on the same test | At equal alert hours B matched 58 storms; Mahalanobis 49, One-Class SVM 41, Local Outlier Factor 32 |
 
 With thresholds fixed in advance, a robust Mahalanobis distance matched 63 storms to B's 58, but flagged 1,313 hours against 825; report page 18 has the full table.
 
+> [!CAUTION]
 > **Limits, stated plainly.** A two-hour delivery delay cuts B's alerts before onset from 50 to 34. In the blind run B raised 8.1 alerts a month against 4 planned, so its fixed threshold has drifted with solar activity. The blind run shows the frozen rules work on later data. It does not prove when they were fixed. Dst after 2020 is provisional. Helios is a retrospective study, not a forecast service.
 
-## Reproduction
+<a id="repro"></a>
+<br>
+<img src="docs/media/h-repro.svg" alt="Reproduction" width="100%">
 
 Use Python 3.13.9 with the [pinned dependencies](requirements.txt). Run from the project root.
 
@@ -172,14 +176,22 @@ For interactive use, start JupyterLab at the project root. Run numbered notebook
 
 **Rebuild the site.** `python -I observatory/build.py` reads the result tables, checks the headline numbers and writes `Helios-Observatory.html`. `observatory/test_engine.js` compares the in-browser detectors with the Python scores for every hour; the steps are in [observatory/README.md](observatory/README.md).
 
-### Local checksums
+<details>
+<summary><b>Local checksums</b></summary>
 
 There is no independent timestamp proving the settings preceded scoring. These SHA-256 values identify the reviewed files. The [timestamp log](docs/lock_history.csv) begins after scoring. For future experiments run `python record_lock.py docs/protocol_v3.json` with the relevant new protocol before scoring.
 
 - `docs/protocol_v2.json` — `379184f0830d076667466336b91c6cf098d4728379cdc2312cc5b96a78b09d89`
 - `data/processed/scores_v2.csv` — `209119205729eb6e0d1ae499f43a2396f1fe839720e0e4c4264161ca660c7b57`
 
-## Reading the outputs
+</details>
+
+<a id="outputs"></a>
+<br>
+<img src="docs/media/h-outputs.svg" alt="Reading the outputs" width="100%">
+
+<details>
+<summary><b>Columns, matching rules and caveats for every output table</b></summary>
 
 - [Alert catalogue](results/all_alerts.csv) contains 2,252 detector intervals (report page 14 shows the 15 v2 B intervals with the deepest Dst) across both versions and policies. Filter by split and policy before aggregating. [Original events](results/events.csv) retains v1's 201 fixed rows and original columns. UTC end times are exclusive.
 - Geoeffective means observed Dst ≤ −50 nT during or in the next 24 hours. minimum_dst_nT uses that combined interval. after_24h_nT excludes the alert. A supplemental day completes seven year-end labels. within_split_geo, within_split_min and within_split_h preserve the censored analysis. Frozen summary geo counts exclude unknowns. Headline after_rate requires 24 full follow-up hours inside the split. The background compares equal-duration windows starting at eligible hours. These overlapping observations may include a storm in progress.
@@ -187,7 +199,11 @@ There is no independent timestamp proving the settings preceded scoring. These S
 - [Structure checks](results/structure_checks.csv) compare wind-only labels to catalogue overlaps on 384 validation alerts. [Classification counts](results/classification.csv) use complete supplemental labels. A catalogue type accepts every qualifying overlap. The [ICME audit](results/catalogue_audit.csv) assigns each reference at most once per model and policy. Wind high-speed stream coverage ends in 2017. SIR/CIR, shock, ICME-like and high-speed stream are candidates. No independent shock or SIR boundary series was verified for both tests.
 - [Exploration and physics](docs/Helios-Report.pdf) cover the daily examples, feature groups, assumptions, May 2024 event and limitations. The [offline explorer](results/Helios.html) works after extraction. Switch policies, choose a storm or ICME, toggle detectors and export the visible alerts. Selector summaries include all models for the selected policy.
 
-## Repository layout
+</details>
+
+<a id="layout"></a>
+<br>
+<img src="docs/media/h-layout.svg" alt="Repository layout" width="100%">
 
 | Path | What is there |
 |---|---|
@@ -200,7 +216,9 @@ There is no independent timestamp proving the settings preceded scoring. These S
 | [`docs/`](docs) | Report, briefing slides, protocols, lock history, reproduction record, checksum snapshot, source notes |
 | `verify.py` · `test_protocol.py` · `reproduce.py` · `record_lock.py` | Checks, protocol tests, two-pass rebuild, protocol lock |
 
-## Data, provenance and credits
+<a id="credits"></a>
+<br>
+<img src="docs/media/h-credits.svg" alt="Data, provenance and credits" width="100%">
 
 [Original sources](data/sources.csv) · [Extension inventory](data/extension/manifest.csv) · [Acquisition notes](docs/Sources.md)
 
@@ -211,3 +229,11 @@ There is no independent timestamp proving the settings preceded scoring. These S
 Keep the supplied snapshots, because upstream values and catalogues can change.
 
 **Third-party material in the site** (details in [observatory/LICENSES.txt](observatory/LICENSES.txt)): [three.js](https://threejs.org) (MIT), DM Sans and Instrument Serif (SIL Open Font License 1.1), Ashima Arts simplex noise (MIT), and the background track "Liminal Rest" by Lux-aeterna from Pixabay (Pixabay Content License; embedded in the page only, not redistributed on its own). The Sun, solar wind and Earth in the site are procedural; no imagery is used. Everything else is the project's own work.
+
+<br>
+
+<p align="center">
+  <a href="https://helios-nine-chi.vercel.app"><img src="https://img.shields.io/badge/Open_the_site-%E2%86%92-e2643a?style=for-the-badge&labelColor=0a0908" alt="Open the site"></a>
+  <br><br>
+  <sub><b>Helios</b> · The wind from the Sun · IIT Roorkee · Science · Winter 2026</sub>
+</p>
