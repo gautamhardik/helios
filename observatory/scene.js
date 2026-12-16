@@ -36,6 +36,7 @@ float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*snoise(p);p=p*2.03+v
 
   const EARTH = new T.Vector3(14, 0, 0);
   const RE = 0.22;
+  const UP = new T.Vector3(0, 1, 0);
   const SPIRAL = 0.035;
 
   // Camera stops, one per chapter. [position, look-at]
@@ -44,8 +45,8 @@ float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*snoise(p);p=p*2.03+v
     [[-0.9, 2.1, 6.6], [6.7, -1.8, -1]],
     [[10.6, 6.2, 8.4], [9.6, 0, 0]],
     [[13.2, 0.45, 2.5], [13.56, 0.02, 0]],
-    [[16.0, 3.6, 9.5], [26, 9, -14]],
-    [[18.0, 6.0, 12.0], [30, 14, -14]],
+    [[5.5, 8.5, 16.5], [7.5, -0.6, 0]],
+    [[20.5, 2.6, 6.5], [8.5, 0.2, 0]],
   ];
 
   const S = {
@@ -375,6 +376,9 @@ void main(){
       const near = S.stageNow < 0.5 ? 1 : 0;
       tgt.x += portrait * (near ? 1.75 : 0) * (1 - Math.min(1, S.stageNow * 2));
       if (S.stageNow > 2.5 && S.stageNow < 3.5) tgt.x += portrait * 0.48 * (1 - Math.abs(S.stageNow - 3) * 2);
+      // later chapters: the camera drifts slowly around the Sun-Earth line so the backdrop stays alive
+      const drift = Math.max(0, Math.min(1, S.stageNow - 3.4)) * (reduce ? 0 : 1);
+      if (drift) a.applyAxisAngle(UP, drift * (0.28 * Math.sin(S.t * 0.045) + 0.06 * Math.sin(S.t * 0.11)));
       camera.position.copy(tgt).add(a);
       const sway = reduce ? 0 : 1;
       camera.position.x += S.pointerNow.x * 0.16 * sway * (1 + a.length() * 0.03);

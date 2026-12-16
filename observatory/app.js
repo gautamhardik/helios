@@ -85,7 +85,7 @@
       if (c >= edge) current = sections[i + 1];
     }
     const foot = $('#foot').offsetTop;
-    veil = Math.max(veil, clamp((c - foot + vh * 0.4) / (vh * 0.5), 0, 1));
+    veil = Math.max(veil, 0.7 * clamp((c - foot + vh * 0.4) / (vh * 0.5), 0, 1));
     Scene.setStage(stage); Scene.setVeil(veil);
     veilEl.style.opacity = veil.toFixed(3);
     const max = document.documentElement.scrollHeight - vh;

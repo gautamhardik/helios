@@ -426,6 +426,8 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-
 .reveal-done{display:none}
 .bench.done .reveal-done{display:block;animation:fadeup .9s var(--ease) both}
 @keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* data panels keep a dark frosted backing so the 3D scene can show around them */
+.panel,.tool,.bench,.limits .notes,.blind{background:rgba(10,9,8,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .lab-table{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px;font-variant-numeric:tabular-nums}
 .lab-table th{padding:11px 18px 11px 0;text-align:left;font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line2)}
 .lab-table td{padding:14px 18px 14px 0;border-bottom:1px solid var(--line);color:var(--ink);white-space:nowrap}
@@ -510,6 +512,7 @@ code{font:500 12.5px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var
 .notes strong{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 .notes p.fine{margin-top:12px;font-size:13px;color:var(--mute)}
 .limits .caption{margin-top:26px}
+.limits .notes{padding:0 30px;border:1px solid var(--line);border-radius:8px}
 .skip{position:fixed;left:16px;top:-60px;z-index:200;padding:10px 16px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:14px;transition:top .2s}
 .skip:focus{top:14px}
 .nojs{position:relative;z-index:150;margin:0;padding:18px 24px;background:var(--ink);color:var(--bg);font-size:15px}
