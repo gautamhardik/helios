@@ -4,7 +4,7 @@ IIT Roorkee · Science · Winter 2026
 
 **Detector B matched 58 of 93 storms in 2021–2024. Randomly shifting its alerts produced 12.9 matches on average, with a 95th percentile of 19.** Of the 58 matches, 50 started before onset. Median lead across matches was three hours. Kyoto Dst is provisional for v2, so counts may change.
 
-[Briefing slides (14)](docs/Helios-Briefing.pdf) · [Report (19 pages)](docs/Helios-Report.pdf) · [Interactive site](Helios-Observatory.html) · [Offline explorer](results/Helios.html) · [Three-minute demo](docs/Live-Demo.md) · [Storm results](results/storm_summary.csv) · [All alerts](results/all_alerts.csv)
+**[Live site](https://helios-nine-chi.vercel.app)** · [Briefing slides (14)](docs/Helios-Briefing.pdf) · [Report (19 pages)](docs/Helios-Report.pdf) · [Interactive site](Helios-Observatory.html) · [Offline explorer](results/Helios.html) · [Three-minute demo](docs/Live-Demo.md) · [Storm results](results/storm_summary.csv) · [All alerts](results/all_alerts.csv)
 
 ## Background storm activity
 
