@@ -45,8 +45,13 @@ Two results weaken the headline, and both are reported in full below: with a two
 
 **[helios-nine-chi.vercel.app](https://helios-nine-chi.vercel.app)** is the project's main app. It is also in this repository as one file, [Helios-Observatory.html](Helios-Observatory.html), which works offline with no server.
 
-<p align="center"><img src="docs/media/storm-replay.webp" alt="Storm replay of 10 May 2024: detector lamps light up as the Dst index falls" width="88%"></p>
-<p align="center"><sub>Storm replay, 10 May 2024: all four detectors flag the incoming wind two hours before the magnetic field gives way.</sub></p>
+
+
+https://github.com/user-attachments/assets/3512ac0f-3d0b-4606-9181-1c2ab40c1111
+
+
+
+
 
 | | |
 |:---:|:---:|
