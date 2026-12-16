@@ -552,7 +552,7 @@
   if (!ok) document.body.classList.add('no-webgl');
   onScroll();
   (function boot() {
-    const n = $('#loader-n'), line = $('.loader-line i'), total = S.hours_total, t0 = performance.now(), dur = reduce ? 200 : 1700;
+    const n = $('#loader-n'), line = $('.loader-line i'), total = S.hours_total, t0 = performance.now(), dur = reduce ? 200 : 2600;
     let opened = false;
     function open() {
       if (opened) return; opened = true;
