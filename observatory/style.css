@@ -40,11 +40,6 @@ body:not(.loading) #loader{opacity:0;visibility:hidden}
 .loader-line i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
 .loader-note{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-variant-numeric:tabular-nums}
 .loader-note b{color:var(--ink);font-weight:400}
-.loader-enter{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:6px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
-#loader.ready .loader-enter{opacity:1;transform:none;pointer-events:auto}
-#loader.ready .loader-line{opacity:0;transition:opacity .5s}
-.loader-quiet{border:0;background:none;padding:6px 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:color .3s}
-.loader-quiet:hover,.loader-quiet:focus-visible{color:var(--ink)}
 
 /* ---------- chrome ---------- */
 .wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--pad)}
@@ -565,5 +560,6 @@ main *::-webkit-scrollbar-thumb:hover{background:rgba(236,230,218,.32)}
 .sound[aria-pressed="true"] i{background:var(--ember);animation:eq 1.6s ease-in-out infinite}
 .sound[aria-pressed="true"] i:nth-child(2){animation-delay:-.4s}.sound[aria-pressed="true"] i:nth-child(3){animation-delay:-.9s}.sound[aria-pressed="true"] i:nth-child(4){animation-delay:-1.3s}
 .sound.wait i{animation:eq .8s ease-in-out infinite;background:var(--mute)}
+.sound.held i{animation:none;background:var(--ink);opacity:.75}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}
 @media (prefers-reduced-motion:reduce){.sound[aria-pressed="true"] i{animation:none;height:10px}}
