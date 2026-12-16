@@ -7,3 +7,11 @@ Simplex noise GLSL (in scene.js) - MIT License, Copyright 2011 Ashima Arts (Ian 
 
 Everything else here (index.html, style.css, app.js, scene.js, build.py) belongs to the Helios project.
 The Sun, solar wind and Earth are procedural illustrations; no imagery is used.
+
+Background music
+  "Liminal Rest" by Lux-aeterna, from Pixabay
+  https://pixabay.com/music/ambient-liminal-rest-603502/
+  Pixabay Content License, https://pixabay.com/service/license-summary/
+  Free to use without attribution; may not be redistributed on its own. It is
+  embedded in the built page as background music and is not part of the
+  project's own work.

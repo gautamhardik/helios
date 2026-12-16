@@ -173,7 +173,7 @@
       const dn = $('#dst-now'); dn.textContent = d == null ? '—' : minus(Math.round(d)); dn.classList.toggle('low', d != null && d <= -50);
       let any = null;
       if (fa != null && cur < fa) burstDone = false;
-      else if (fa != null && playing && stormActive && !burstDone) { burstDone = true; Scene.burst(10.5); if (window.HeliosLogo) HeliosLogo.flare(); }
+      else if (fa != null && playing && stormActive && !burstDone) { burstDone = true; Scene.burst(10.5); if (window.HeliosLogo) HeliosLogo.flare(); if (window.HeliosSound) HeliosSound.alert(); }
       $$('.lamp').forEach(function (el, m) {
         const fired = firsts[m] != null && cur >= firsts[m];
         const live = bands.some(function (a) { return a[2] === m && cur >= a[0] && cur < a[1]; });

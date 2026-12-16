@@ -175,6 +175,15 @@ def build_single():
             body = re.sub(r"\Aconsole\.warn\([^\n]*deprecated[^\n]*\),\n", "void 0,\n", body)
         return "<script>" + body.replace("</script", "<\\/script") + "</script>"
 
+    music = SITE / "assets" / "liminal-rest.mp3"
+    if music.exists():
+        tag = '<script src="sound.js"></script>'
+        assert html.count(tag) == 1
+        embed = "window.HELIOS_MUSIC='data:audio/mpeg;base64," + base64.b64encode(music.read_bytes()).decode() + "';"
+        html = html.replace(tag, "<script>" + embed + "</script>\n" + tag)
+    else:
+        print("note: observatory/assets/liminal-rest.mp3 not found; building without the sound button")
+        html = re.sub(r'\s*<button id="sound"[^>]*>.*?</button>', "", html, count=1, flags=re.S)
     html = re.sub(r'<script src="([\w./-]+)"></script>', script, html)
     html = html.replace('href="../docs/', 'href="docs/').replace('href="../results/', 'href="results/')
     out = ROOT / "Helios-Observatory.html"
